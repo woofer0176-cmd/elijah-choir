@@ -382,7 +382,7 @@ const RECORDINGS=[
 ];
 /* 자료실: 악보·발성 자료·안내문. 파일은 elohim/files/ 에 올리고 한 줄 추가 (url은 외부 링크도 가능) */
 const LIBRARY=[
-  /* {cat:"악보",title:"나는 일어섭니다",note:"1월 찬양 · PDF",url:"files/2027-01.pdf"} */
+  /* {cat:"안내·기타",title:"제목",note:"설명",url:"files/파일.pdf"} */
   {cat:"발성·딕션",title:"아름다운 소리 · 발성 테크닉 & 트레이닝",note:"4주 과정 · 호흡, 공명, 성구, 실전 발성 · 84쪽 PDF (영상은 아래 발성 영상에서)",url:"files/voice-training.pdf"},
   {cat:"발성·딕션",title:"발성 테크닉 & 트레이닝 (원본 PPT)",note:"파워포인트 파일 · 21MB · 영상 링크 포함",url:"files/voice-training.pptx"},
 ];
@@ -395,7 +395,7 @@ const VIDEOS=[
   ["문제 해결 · 음정",[["GKAPAJdQ5zw","호흡을 잠그지 않기",76],["aj4nz7of-Vo","합창 음정 훈련",77],["faKl9IqRPOo","플랫 고치기",77]]],
   ["목소리 건강 · 쿨다운",[["zxyT46-oRHg","이비인후과 교수 강의 (한국어)",78],["Lsr7Z4xZtOU","YTN사이언스 (한국어)",79],["mcdMx6vxirA","컬럼비아대 이비인후과",79],["4SaweGqe4dA","5분 쿨다운 따라하기",80],["U67RqXo933A","SOVT 쿨다운",80]]]
 ];
-const LIBCATS=[["악보","🎼","월별 찬양 악보"],["발성·딕션","🗣️","발성 기초, 딕션, 호흡 자료"],["안내·기타","📎","공지, 서식, 그 밖의 자료"]];
+const LIBCATS=[["발성·딕션","🗣️","발성 기초, 딕션, 호흡 자료"],["안내·기타","📎","공지, 서식, 그 밖의 자료"]];
 const BUDGET={in:[["엘로힘 중창단 예산",500000]],out:[["행사 준비 및 간식",500000]]};
 
 /* ================= 날짜 ================= */
@@ -501,7 +501,7 @@ V.lib=()=>{
   const ext=u=>(u.match(/\.(pdf|pptx?|jpe?g|png|mp3|hwp|docx?)$/i)||[,"링크"])[1].toUpperCase();
   return `
   <section class="sec"><div class="sec-h"><h2>자료실</h2><span class="small muted">${LIBRARY.length}개</span></div>
-  <p class="note">악보와 발성·딕션 자료, 안내문을 모아 둡니다. 누르면 새 창으로 열려요.</p></section>
+  <p class="note">발성·딕션 자료와 안내문을 모아 둡니다. 누르면 새 창으로 열려요.</p></section>
   ${LIBCATS.map(([c,ic,d])=>{const L=LIBRARY.filter(x=>x.cat===c);return `
     <div class="yr">${ic} ${c}</div>
     ${L.length?`<div class="rows">${L.map(x=>`<a class="rec" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="date"><b style="font-size:14px">${ext(x.url)}</b><small>자료</small></span><span class="grow"><span class="t">${esc(x.title)}</span><br><span class="small muted">${esc(x.note||"")}</span></span><span class="pl">↗</span></a>`).join("")}</div>`
