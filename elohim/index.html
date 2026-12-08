@@ -298,6 +298,8 @@ const EVENTS=[[1,"신년찬양","신년회 · 엘로힘 중창단 창단"],[2,"�
 const MOVED={};
 /* 월별 찬양. 트랙 종류: yt(유튜브 id) · mp3(파일 주소, 앱 안 반복 재생) · page(외부 연습 페이지) */
 const JA="https://joongangart.kr/TheWay/05/";
+/* 중앙성가 곡 추가용: 곡 폴더 주소 + pop1~10 영상 id 10개(합창, S·A·T·B Vocal, 반주, S·A·T·B MIDI) */
+function jaTracks(base,ids){const P=["C","S","A","T","B","P","S","A","T","B"];return ids.map((id,i)=>({p:P[i],midi:i>5?1:0,yt:id,page:base+"pop"+(i+1)+".html"}))}
 const SONGS=[
   {m:1,title:"너는 물댄 동산 같겠고",meta:"중앙아트 · 창단 첫 연주",
    /* 중앙성가 pop1~10 페이지 안 유튜브 영상을 앱에서 직접 재생 (페이지는 '중앙성가에서 열기'용) */
@@ -306,7 +308,10 @@ const SONGS=[
            {p:"S",midi:1,yt:"16xmKro8Gew",page:JA+"pop7.html"},{p:"A",midi:1,yt:"X_7eETdMrQ0",page:JA+"pop8.html"},{p:"T",midi:1,yt:"dV-866WJaZQ",page:JA+"pop9.html"},{p:"B",midi:1,yt:"ZemUAKzAPoE",page:JA+"pop10.html"}],
    pts:[],guide:"창단 첫 연주(3부예배)입니다. 찬양가이드는 준비되는 대로 올립니다.",
    /* 파트별 가이드: 파트(S·A·T·B)마다 항목(발성·딕션·호흡·표현 등)별로 줄 단위 */
-   parts:{S:{},A:{},T:{},B:{}}}
+   parts:{S:{},A:{},T:{},B:{}}},
+  {m:2,title:"옷자락에서 전해지는 사랑",meta:"중앙성가 52집 · 01번",
+   tracks:jaTracks("https://joongangart.kr/joongang52/01/",["YIar4gd2dxE","sX8zU8F1KCY","YzgkaFNx5pM","CYIQN-lMBp8","SF8ijTgTTvs","qG00CWMW-68","-TrCQxtWv_4","pvuJ5m6fBxg","511kb1wQWoc","JlFrrq6eqf0"]),
+   pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}}
 ];
 /* 지난 찬양 녹음: 연주 후 audio 폴더에 '날짜.mp3'로 올리고 한 줄 추가 */
 const RECORDINGS=[
