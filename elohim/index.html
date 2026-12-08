@@ -479,7 +479,6 @@ function people(){
 }
 function plan(){
   const tin=BUDGET.in.reduce((a,b)=>a+b[1],0),tout=BUDGET.out.reduce((a,b)=>a+b[1],0),won=n=>n.toLocaleString("ko-KR")+"원";
-  const special=[1,3,5,7,11,12];
   const cards=[
     ["비전",`<div class="quote">“하나님(엘로힘)의 영광을 더 가까이, 더 정결하게 노래하는 작은 공동체”</div>
       <p>대인원 성가대가 담기 어려운 섬세한 화성과 가사 전달력으로 예배를 섬깁니다. 작은 공동체이기에 한 사람 한 사람의 음악적 성장과 신앙의 교제를 함께 추구합니다.</p>`],
@@ -490,10 +489,8 @@ function plan(){
       <ul class="steps">${[["5분","여는 기도와 말씀 나눔","var(--pi)"],["25분","호흡·발성 · 모음 통일, 음색 맞추기","var(--t)"],["30분","파트 연습 · 여성 / 남성 나눠서","var(--a)"],["50분","전체 곡 연습 · 이번 달 곡 다듬기","var(--leaf)"],["10분","광고와 중보기도","var(--s)"]].map(s=>`<li><b>${s[0]}</b><i style="background:${s[2]}"></i><span>${s[1]}</span></li>`).join("")}</ul>`],
     ["편성",`<div class="mix">${["S","A","T","B"].map(p=>`<i class="${p}" style="flex:${cnt(p)}"></i>`).join("")}</div>
       <div class="mixlab">${["S","A","T","B"].map(p=>`<span><b>${PARTS[p]}</b> ${cnt(p)}</span>`).join("")}</div>
-      <div class="form"><div><b>SSA</b><span>여성 3부 · 서정적인 찬양, 성탄곡</span></div><div><b>SAB</b><span>여성 2부 + 남성 한 성부 · 주력 편성</span></div><div><b>SATB</b><span>혼성 4부 · 절기 대표곡</span></div></div>
-      <p class="note">남성이 적은 편성을 특색으로 삼아 여성 3부 중심에 남성 파트를 더하는 곡을 주로 부릅니다.</p>`],
-    ["한 해 일정",`<div class="yeargrid">${EVENTS.map(e=>`<div class="${special.includes(e[0])?"sp":""}"><small>${e[0]}월 · ${md(sch(e[0]).pf)}</small><b>${esc(e[1])}</b></div>`).join("")}</div>
-      <p class="note">색칠된 달은 절기·특별 찬양이 있는 달입니다.</p>`],
+      <div class="form"><div><b>SATB</b><span>혼성 4부</span></div></div>
+      <p class="note">소프라노·알토·테너·베이스 4성부로 진행합니다.</p>`],
     ["예산",`<div><div class="kv"><span>수입 · ${BUDGET.in[0][0]}</span><b>${won(tin)}</b></div>${BUDGET.out.map(r=>`<div class="kv"><span>지출 · ${r[0]}</span><b>${won(r[1])}</b></div>`).join("")}<div class="kv"><span><b style="color:var(--ink)">잔액</b></span><b>${won(tin-tout)}</b></div></div>
       <p class="note">2027년도 조직·행사·예산 보고서 기준입니다.</p>`],
     ["함께 지킬 것",`${[["결석은 미리","1주 전까지 매니저(김선옥)에게 알려 주세요. 작은 편성이라 한 사람의 자리가 큽니다."],["음원으로 예습","곡이 올라오면 월별 찬양에서 내 파트 음원을 반복해서 들어 주세요."],["임원 임기 1년","2027년 1월부터 12월까지, 12월에 다음 해 임원을 세웁니다."]].map((g,i)=>`<div class="goal"><span class="n">${i+1}</span><div><b>${g[0]}</b><small>${g[1]}</small></div></div>`).join("")}`]
