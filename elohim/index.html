@@ -335,6 +335,7 @@ const INLINE=/github\.io$/.test(location.hostname); /* 실제 앱(GitHub Pages)�
 /* ================= 상태 ================= */
 let selM=nextMonth(), infoTab="people", partF="all";
 const pick={}; /* 곡별 선택 트랙 */
+let autoKey=null; /* 버튼을 누른 곡은 바로 재생 */
 let loopOn=true;
 try{loopOn=localStorage.getItem("elohim.loop")!=="0"}catch(e){}
 const setLoop=v=>{loopOn=v;try{localStorage.setItem("elohim.loop",v?"1":"0")}catch(e){};mpA.loop=v;syncLoop()};
@@ -357,7 +358,7 @@ V.songs=()=>{
     ${ev[2]?`<div class="small muted">${esc(ev[2])}</div>`:""}
   </section>
   ${list.length?list.map((s,i)=>songCard(s,selM+"-"+i)).join(""):`<div class="empty"><span class="ic">🎼</span><b style="color:var(--ink)">${selM}월 찬양은 준비 중입니다</b>곡이 정해지면 이곳에 음원과 함께 올라옵니다.</div>`}
-  <p class="note">합창이나 파트 버튼을 누르면 중앙성가 음원이 이 자리에서 바로 바뀌어 재생됩니다. 🔁 반복을 켜 두면 끝나도 처음부터 계속 이어서 들을 수 있어요.</p>`;
+  <p class="note">합창이나 파트 버튼을 누르면 중앙성가 음원이 이 자리에서 바로 재생됩니다. 🔁 반복을 켜 두면 끝나도 처음부터 계속 이어서 들을 수 있어요.</p>`;
 };
 function songCard(s,key){
   const k=pick[key]??0,t=s.tracks[k];
@@ -384,7 +385,7 @@ function stage(s,t,key){
   const name=trName(t);
   if(t.mp3)return `<div class="row2"><button class="btn grow" data-mp3="${key}">▶ ${name} 듣기</button>${loopBtn()}</div>`;
   if(t.yt){
-    const src=`https://www.youtube.com/embed/${esc(t.yt)}?playsinline=1&rel=0&enablejsapi=0&origin=${encodeURIComponent(location.origin)}${loopOn?`&loop=1&playlist=${esc(t.yt)}`:""}`;
+    const src=`https://www.youtube.com/embed/${esc(t.yt)}?playsinline=1&rel=0${autoKey===key?"&autoplay=1":""}&origin=${encodeURIComponent(location.origin)}${loopOn?`&loop=1&playlist=${esc(t.yt)}`:""}`;
     return `${INLINE?`<div class="yt"><iframe src="${src}" referrerpolicy="strict-origin-when-cross-origin" title="${esc(s.title)} ${name}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
       :`<a class="yt-off" href="https://youtu.be/${esc(t.yt)}" target="_blank" rel="noopener" style="text-decoration:none"><span class="big">▶</span>${esc(s.title)} · ${name}<span style="opacity:.7;font-size:13px">시안에서는 재생되지 않아요. 실제 앱에서는 이 자리에서 바로 재생됩니다</span></a>`}
       <div class="row2">${loopBtn()}${INLINE?`<button class="btn soft" data-reload style="padding:8px 12px">↻ 다시 불러오기</button>`:""}</div>
@@ -470,7 +471,7 @@ function toast(t){document.querySelectorAll(".toast").forEach(e=>e.remove());con
 document.addEventListener("click",e=>{
   const b=e.target.closest("button,a");if(!b)return;
   if(b.dataset.m){selM=+b.dataset.m;return render()}
-  if(b.dataset.tk){const[k,i]=b.dataset.tk.split("|");pick[k]=+i;return render()}
+  if(b.dataset.tk){const[k,i]=b.dataset.tk.split("|");pick[k]=+i;autoKey=k;return render()}
   if(b.hasAttribute("data-loop")){setLoop(!loopOn);toast(loopOn?"반복 재생 켜짐":"반복 재생 꺼짐");return render()}
   if(b.dataset.mp3){const[m,i]=b.dataset.mp3.split("-").map(Number),s=SONGS.filter(x=>x.m===m)[i],t=s.tracks[pick[b.dataset.mp3]??0];return play(t.mp3,s.title,`${m}월 찬양 · ${trName(t)}`,null)}
   if(b.dataset.rec){const r=[...RECORDINGS].sort((a,c)=>c.date.localeCompare(a.date))[+b.dataset.rec];return play(r.file,r.title,`지난 찬양 · ${md(parse(r.date))}`,r.file)}
