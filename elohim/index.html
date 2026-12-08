@@ -358,7 +358,7 @@ V.songs=()=>{
     ${ev[2]?`<div class="small muted">${esc(ev[2])}</div>`:""}
   </section>
   ${list.length?list.map((s,i)=>songCard(s,selM+"-"+i)).join(""):`<div class="empty"><span class="ic">🎼</span><b style="color:var(--ink)">${selM}월 찬양은 준비 중입니다</b>곡이 정해지면 이곳에 음원과 함께 올라옵니다.</div>`}
-  <p class="note">합창이나 파트 버튼을 누르면 중앙성가 음원이 이 자리에서 바로 재생됩니다. 🔁 반복을 켜 두면 끝나도 처음부터 계속 이어서 들을 수 있어요.</p>`;
+  <p class="note">합창이나 파트 버튼을 누르면 위 창이 중앙성가 해당 음원으로 바로 바뀝니다. 화면이 작으면 ‘크게 보기’를 눌러 주세요.</p>`;
 };
 function songCard(s,key){
   const k=pick[key]??0,t=s.tracks[k];
@@ -384,6 +384,8 @@ const trName=t=>t.p==="C"?"합창":PARTS[t.p]+(t.midi?" MIDI":"");
 function stage(s,t,key){
   const name=trName(t);
   if(t.mp3)return `<div class="row2"><button class="btn grow" data-mp3="${key}">▶ ${name} 듣기</button>${loopBtn()}</div>`;
+  if(t.page&&INLINE)return `<div class="ja"><iframe src="${esc(t.page)}" title="${esc(s.title)} ${name} 연습" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+    <div class="row2"><button class="btn soft" data-reload>↻ 다시 불러오기</button><a class="btn soft grow" href="${esc(t.page)}" target="_blank" rel="noopener" data-page="${esc(s.title)} · ${name}">⤢ 크게 보기</a></div>`;
   if(t.yt){
     const src=`https://www.youtube.com/embed/${esc(t.yt)}?playsinline=1&rel=0${autoKey===key?"&autoplay=1":""}&origin=${encodeURIComponent(location.origin)}${loopOn?`&loop=1&playlist=${esc(t.yt)}`:""}`;
     return `${INLINE?`<div class="yt"><iframe src="${src}" referrerpolicy="strict-origin-when-cross-origin" title="${esc(s.title)} ${name}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
