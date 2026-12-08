@@ -368,6 +368,8 @@ const RECORDINGS=[
 /* 자료실: 악보·발성 자료·안내문. 파일은 elohim/files/ 에 올리고 한 줄 추가 (url은 외부 링크도 가능) */
 const LIBRARY=[
   /* {cat:"악보",title:"나는 일어섭니다",note:"1월 찬양 · PDF",url:"files/2027-01.pdf"} */
+  {cat:"발성·딕션",title:"아름다운 소리 · 발성 테크닉 & 트레이닝",note:"4주 과정 · 호흡, 공명, 성구, 실전 발성 · 84쪽 PDF",url:"files/voice-training.pdf"},
+  {cat:"발성·딕션",title:"발성 테크닉 & 트레이닝 (원본 PPT)",note:"파워포인트 파일 · 21MB · 영상 링크 포함",url:"files/voice-training.pptx"},
 ];
 const LIBCATS=[["악보","🎼","월별 찬양 악보"],["발성·딕션","🗣️","발성 기초, 딕션, 호흡 자료"],["안내·기타","📎","공지, 서식, 그 밖의 자료"]];
 const BUDGET={in:[["엘로힘 중창단 예산",500000]],out:[["행사 준비 및 간식",500000]]};
@@ -468,7 +470,7 @@ V.past=()=>{
 };
 
 V.lib=()=>{
-  const ext=u=>(u.match(/\.(pdf|jpe?g|png|mp3|hwp|docx?)$/i)||[,"링크"])[1].toUpperCase();
+  const ext=u=>(u.match(/\.(pdf|pptx?|jpe?g|png|mp3|hwp|docx?)$/i)||[,"링크"])[1].toUpperCase();
   return `
   <section class="sec"><div class="sec-h"><h2>자료실</h2><span class="small muted">${LIBRARY.length}개</span></div>
   <p class="note">악보와 발성·딕션 자료, 안내문을 모아 둡니다. 누르면 새 창으로 열려요.</p></section>
