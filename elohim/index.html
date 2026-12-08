@@ -101,6 +101,10 @@ main{display:flex;flex-direction:column;gap:22px;padding-top:20px}
 .tk[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff}
 .tk[aria-pressed="true"] i{background:#fff}
 .C{--p:var(--c)}.S{--p:var(--s)}.A{--p:var(--a)}.T{--p:var(--t)}.B{--p:var(--b)}.P{--p:var(--pi)}
+.tracks.midi{grid-template-columns:auto repeat(4,1fr);margin-top:-4px}
+.tracks.midi .tk{font-size:14px;padding:6px 2px;border-style:dashed}
+.tracks.midi .tk[aria-pressed="true"]{border-style:solid}
+.ml{font-size:12px;font-weight:700;color:var(--muted);line-height:1.1;text-align:center;align-self:center;padding-right:2px}.ml small{font-weight:500;font-size:10.5px}
 .stage{display:flex;flex-direction:column;gap:10px}
 .yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -296,7 +300,8 @@ const MOVED={};
 const JA="https://joongangart.kr/TheWay/05/";
 const SONGS=[
   {m:1,title:"너는 물댄 동산 같겠고",meta:"중앙아트 · 창단 첫 연주",
-   tracks:[{p:"C",page:JA+"pop1.html"},{p:"S",page:JA+"pop2.html"},{p:"A",page:JA+"pop3.html"},{p:"T",page:JA+"pop4.html"},{p:"B",page:JA+"pop5.html"},{p:"P",page:JA+"pop6.html"}],
+   tracks:[{p:"C",page:JA+"pop1.html"},{p:"S",page:JA+"pop2.html"},{p:"A",page:JA+"pop3.html"},{p:"T",page:JA+"pop4.html"},{p:"B",page:JA+"pop5.html"},{p:"P",page:JA+"pop6.html"},
+           {p:"S",midi:1,page:JA+"pop7.html"},{p:"A",midi:1,page:JA+"pop8.html"},{p:"T",midi:1,page:JA+"pop9.html"},{p:"B",midi:1,page:JA+"pop10.html"}],
    pts:[],guide:"창단 첫 연주(3부예배)입니다. 찬양가이드는 준비되는 대로 올립니다.",
    /* 파트별 가이드: 파트(S·A·T·B)마다 항목(발성·딕션·호흡·표현 등)별로 줄 단위 */
    parts:{S:{},A:{},T:{},B:{}}}
@@ -351,7 +356,8 @@ function songCard(s,key){
   const k=pick[key]??0,t=s.tracks[k];
   return `<article class="song">
     <div><div class="ttl">${esc(s.title)}</div><div class="meta">${esc(s.meta||"")}</div></div>
-    <div class="tracks" role="group" aria-label="음원 선택">${s.tracks.map((tr,i)=>`<button class="tk ${tr.p}" data-tk="${key}|${i}" aria-pressed="${i===k}"><i></i>${tr.p==="C"?"합창":PARTS[tr.p]}</button>`).join("")}</div>
+    <div class="tracks" role="group" aria-label="음원 선택">${s.tracks.map((tr,i)=>tr.midi?"":`<button class="tk ${tr.p}" data-tk="${key}|${i}" aria-pressed="${i===k}"><i></i>${tr.p==="C"?"합창":PARTS[tr.p]}</button>`).join("")}</div>
+    ${s.tracks.some(tr=>tr.midi)?`<div class="tracks midi" role="group" aria-label="MIDI 음원"><span class="ml">MIDI<br><small>음만</small></span>${s.tracks.map((tr,i)=>tr.midi?`<button class="tk ${tr.p}" data-tk="${key}|${i}" aria-pressed="${i===k}">${({S:"소프",A:"알토",T:"테너",B:"베이스"})[tr.p]}</button>`:"").join("")}</div>`:""}
     <div class="stage">${stage(s,t,key)}</div>
     ${s.pts&&s.pts.length?`<ul class="pts"><li class="h" style="display:block">연습 포인트</li>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
     ${s.guide?`<details class="guide"><summary>찬양가이드 · 전체</summary><p>${esc(s.guide)}</p></details>`:""}
@@ -366,7 +372,7 @@ function partGuides(s,t){
       <div class="gb">${keys.length?keys.map(k=>`<div><h4>${esc(k)}</h4><ul>${[].concat(g[k]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")
         :`<p class="none">${PARTS[p]} 가이드(발성 · 딕션 · 호흡 등)가 곧 올라옵니다.</p>`}</div></details>`}).join("")}</div>`;
 }
-const trName=t=>t.p==="C"?"합창":PARTS[t.p];
+const trName=t=>t.p==="C"?"합창":PARTS[t.p]+(t.midi?" MIDI":"");
 function stage(s,t,key){
   const name=trName(t);
   if(t.mp3)return `<div class="row2"><button class="btn grow" data-mp3="${key}">▶ ${name} 듣기</button>${loopBtn()}</div>`;
@@ -378,7 +384,8 @@ function stage(s,t,key){
   }
   if(t.page)return `${INLINE?`<div class="ja"><iframe src="${esc(t.page)}" title="${esc(s.title)} ${name} 연습" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`
       :`<a class="yt-off" href="${esc(t.page)}" target="_blank" rel="noopener" style="text-decoration:none"><span class="big">▶</span>${esc(s.title)} · ${name}<span style="opacity:.7;font-size:13px">실제 앱에서는 이 자리에 중앙성가 연습 창이 바로 열립니다</span></a>`}
-    <div class="row2"><a class="btn soft grow" href="${esc(t.page)}" target="_blank" rel="noopener" data-page="${esc(s.title)} · ${name}">⤢ ${name} 크게 보기</a></div>`;
+    <div class="row2"><button class="btn soft" data-reload>↻ 다시 불러오기</button><a class="btn soft grow" href="${esc(t.page)}" target="_blank" rel="noopener" data-page="${esc(s.title)} · ${name}">⤢ 크게 보기</a></div>
+    <p class="note">영상 자리에 ‘오류 153’이 보이면 ↻ 다시 불러오기를 눌러 주세요. 중앙성가 쪽 유튜브 일시 오류로, 다시 열면 대부분 재생됩니다.</p>`;
   return "";
 }
 const loopBtn=()=>`<button class="loop ${loopOn?"on":""}" data-loop>🔁 반복 ${loopOn?"켜짐":"꺼짐"}</button>`;
@@ -461,6 +468,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.rec){const r=[...RECORDINGS].sort((a,c)=>c.date.localeCompare(a.date))[+b.dataset.rec];return play(r.file,r.title,`지난 찬양 · ${md(parse(r.date))}`,r.file)}
   if(b.dataset.page&&INLINE){e.preventDefault();$("#pmT").textContent=b.dataset.page;$("#pmF").src=b.href;$("#pm").hidden=false;return}
   if(b.hasAttribute("data-demo")){curFile=null;$("#mpTitle").textContent="너는 물댄 동산 같겠고";$("#mpSub").textContent="지난 찬양 · 예시";$("#mpMsg").textContent="미리 보기: 실제 녹음이 올라오면 여기서 반복 재생됩니다.";$("#mp").hidden=false;document.body.classList.add("mp-on");$("#mpPlay").textContent="▶";return}
+  if(b.hasAttribute("data-reload")){const f=b.closest(".stage").querySelector("iframe");if(f){const u=f.src;f.src="about:blank";setTimeout(()=>f.src=u,150)}toast("다시 불러오는 중");return}
   if(b.dataset.it){infoTab=b.dataset.it;return render()}
   if(b.dataset.pf){partF=b.dataset.pf;return render()}
 });
