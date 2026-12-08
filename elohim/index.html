@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta name="description" content="명암교회 엘로힘 중창단 · 월별 찬양 반복 듣기, 지난 찬양 녹음, 섬기는 분들과 운영계획">
+<meta name="description" content="명암교회 엘로힘 중창단 · 월별 찬양 반복 듣기, 지난 찬양 녹음, 섬기는 분들과 운영계획, 자료실">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="엘로힘 중창단">
 <meta property="og:title" content="엘로힘 중창단 · 2027">
@@ -151,6 +151,7 @@ details.guide p{white-space:pre-line;margin:8px 0 2px;font-size:15.5px}
 .rows{background:var(--paper);border:1px solid var(--edge);border-radius:20px;padding:4px 14px;box-shadow:var(--sh1)}
 .rec{display:flex;align-items:center;gap:12px;padding-block:12px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
 .rec:first-child{border-top:0}
+a.rec{color:inherit;text-decoration:none}
 .rec .date{width:52px;flex-shrink:0;text-align:center;border-radius:12px;background:var(--dawn-soft);padding:5px 0;line-height:1.15}
 .rec .date b{display:block;font-family:var(--f-display);font-size:19px}
 .rec .date small{font-size:11.5px;color:var(--muted)}
@@ -230,8 +231,8 @@ details.guide p{white-space:pre-line;margin:8px 0 2px;font-size:15.5px}
 #ig .tabs button[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#fff}
 /* 하단 탭 */
 nav.pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;
-  width:min(400px,calc(100% - 32px));height:var(--navh);background:var(--ink);border-radius:999px;
-  display:grid;grid-template-columns:repeat(3,1fr);padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  width:min(420px,calc(100% - 24px));height:var(--navh);background:var(--ink);border-radius:999px;
+  display:grid;grid-template-columns:repeat(4,1fr);padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
 nav.pill a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--bg);opacity:.6;text-decoration:none;font-size:12.5px;border-radius:999px;white-space:nowrap}
 nav.pill a svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.pill a[aria-current="page"]{opacity:1;background:var(--leaf);color:#fff;font-weight:600}
@@ -288,6 +289,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   <a href="#songs" data-t="songs"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>월별 찬양</a>
   <a href="#past" data-t="past"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4.5M8.5 21.5h7"/></svg>지난 찬양</a>
   <a href="#info" data-t="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>정보</a>
+  <a href="#lib" data-t="lib"><svg viewBox="0 0 24 24"><path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>자료실</a>
 </nav>
 
 <div id="ig" hidden><div class="box">
@@ -363,6 +365,11 @@ const SONGS=[
 const RECORDINGS=[
   /* {date:"2027-01-17",title:"나는 일어섭니다",file:"audio/2027-01-17.mp3"} */
 ];
+/* 자료실: 악보·발성 자료·안내문. 파일은 elohim/files/ 에 올리고 한 줄 추가 (url은 외부 링크도 가능) */
+const LIBRARY=[
+  /* {cat:"악보",title:"나는 일어섭니다",note:"1월 찬양 · PDF",url:"files/2027-01.pdf"} */
+];
+const LIBCATS=[["악보","🎼","월별 찬양 악보"],["발성·딕션","🗣️","발성 기초, 딕션, 호흡 자료"],["안내·기타","📎","공지, 서식, 그 밖의 자료"]];
 const BUDGET={in:[["엘로힘 중창단 예산",500000]],out:[["행사 준비 및 간식",500000]]};
 
 /* ================= 날짜 ================= */
@@ -460,6 +467,16 @@ V.past=()=>{
   ${done.length?`<p class="note">녹음 준비 중: ${done.map(e=>e[0]+"월").join(", ")}</p>`:""}`;
 };
 
+V.lib=()=>{
+  const ext=u=>(u.match(/\.(pdf|jpe?g|png|mp3|hwp|docx?)$/i)||[,"링크"])[1].toUpperCase();
+  return `
+  <section class="sec"><div class="sec-h"><h2>자료실</h2><span class="small muted">${LIBRARY.length}개</span></div>
+  <p class="note">악보와 발성·딕션 자료, 안내문을 모아 둡니다. 누르면 새 창으로 열려요.</p></section>
+  ${LIBCATS.map(([c,ic,d])=>{const L=LIBRARY.filter(x=>x.cat===c);return `
+    <div class="yr">${ic} ${c}</div>
+    ${L.length?`<div class="rows">${L.map(x=>`<a class="rec" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="date"><b style="font-size:14px">${ext(x.url)}</b><small>자료</small></span><span class="grow"><span class="t">${esc(x.title)}</span><br><span class="small muted">${esc(x.note||"")}</span></span><span class="pl">↗</span></a>`).join("")}</div>`
+     :`<div class="rows"><div class="rec" style="cursor:default"><span class="grow"><span class="small muted">${d} · 아직 올라온 자료가 없어요</span></span></div></div>`}`}).join("")}`;
+};
 V.info=()=>`
   <div class="seg" role="group" aria-label="정보 분류"><button data-it="people" aria-pressed="${infoTab==="people"}">섬기는 분들</button><button data-it="plan" aria-pressed="${infoTab==="plan"}">운영계획</button></div>
   ${infoTab==="people"?people():plan()}`;
@@ -482,7 +499,7 @@ function plan(){
   const cards=[
     ["비전",`<div class="quote">“하나님(엘로힘)의 영광을 더 가까이, 더 정결하게 노래하는 작은 공동체”</div>
       <p>대인원 성가대가 담기 어려운 섬세한 화성과 가사 전달력으로 예배를 섬깁니다. 작은 공동체이기에 한 사람 한 사람의 음악적 성장과 신앙의 교제를 함께 추구합니다.</p>`],
-    ["2027 목표",`${[["매월 한 번, 예배 찬양","3주 주일 3부예배 · 연 12회"],["레퍼토리 20곡","절기곡과 상시 찬양곡을 고르게"],["연습 출석 85%","매니저가 매월 출석을 함께 나눕니다"],["남성 단원 보강","5월 추가 모집 · 한 사람이 한 사람 초청"]].map((g,i)=>`<div class="goal"><span class="n">${i+1}</span><div><b>${g[0]}</b><small>${g[1]}</small></div></div>`).join("")}`],
+    ["2027 목표",`${[["매월 한 번, 예배 찬양","3주 주일 3부예배 · 연 12회"],["발성 기초 다짐","호흡·발성 기본기를 매달 함께 쌓아 갑니다"],["연습 출석 85%","매니저가 매월 출석을 함께 나눕니다"],["남성 단원 보강","5월 추가 모집 · 한 사람이 한 사람 초청"]].map((g,i)=>`<div class="goal"><span class="n">${i+1}</span><div><b>${g[0]}</b><small>${g[1]}</small></div></div>`).join("")}`],
     ["연습과 연주",`<div><div class="kv"><span>연주</span><b>매월 3주 주일 3부예배</b></div><div class="kv"><span>연습</span><b>연주 전날 토요일</b></div><div class="kv"><span>연습 시간</span><b>120분</b></div><div class="kv"><span>첫 연주</span><b>${md(sch(1).pf)} (주일) 창단</b></div></div>
       <p class="note">교회 일정에 따라 주차가 바뀔 수 있습니다. 바뀌면 월별 찬양 화면의 날짜가 함께 바뀝니다.</p>`],
     ["연습 순서 · 120분",`<div class="tl"><i style="flex:5"></i><i style="flex:25"></i><i style="flex:30"></i><i style="flex:50"></i><i style="flex:10"></i></div>
@@ -501,7 +518,7 @@ function plan(){
 }
 
 /* ================= 그리기 / 이동 ================= */
-const tab=()=>({songs:1,past:1,info:1}[location.hash.slice(1)]?location.hash.slice(1):"songs");
+const tab=()=>({songs:1,past:1,info:1,lib:1}[location.hash.slice(1)]?location.hash.slice(1):"songs");
 function render(){
   header();
   const t=tab();$("#view").innerHTML=V[t]();
