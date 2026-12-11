@@ -283,9 +283,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #pm .hd button{background:rgba(255,255,255,.16);border:0;color:#fff;font-size:15px;font-weight:700;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
 #pm .stagebig{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #pm .big{position:relative;width:min(100vw,calc((100dvh - 70px) * 16 / 9));aspect-ratio:16/9;overflow:hidden;background:#000}
-#pm .big iframe{position:absolute;top:-30%;left:0;width:100%;height:150%;border:0}
+#pm .big iframe{position:absolute;top:-68px;left:0;width:400px;height:338px;border:0;transform-origin:0 68px;transform:scale(var(--s,1))}
 #pm .tip{color:#fff;opacity:.6;font-size:13px;text-align:center;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))}
-@media (orientation:landscape) and (max-height:520px){#pm .tip{display:none}#pm .hd{position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(rgba(0,0,0,.6),transparent)}#pm .stagebig{position:absolute;inset:0}#pm .big{width:max(100vw,calc(100dvh * 16 / 9));flex-shrink:0}#pm .hd{transition:opacity .4s}#pm.idle .hd{opacity:0;pointer-events:none}}
+@media (orientation:landscape) and (max-height:520px){#pm .tip{display:none}#pm .hd{position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(rgba(0,0,0,.6),transparent)}#pm .stagebig{position:absolute;inset:0}#pm .big{width:min(100vw,calc(100dvh * 16 / 9))}#pm .hd{transition:opacity .4s}#pm.idle .hd{opacity:0;pointer-events:none}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));background:var(--dawn);color:#1c2420;padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:70;white-space:nowrap}
 .tk,.btn,.mbtn,.rec,.loop{transition:transform .12s ease}
 .tk:active,.btn:active,.mbtn:active,.rec:active,.loop:active{transform:scale(.97)}
@@ -596,7 +596,8 @@ $("#svP").addEventListener("scroll",()=>{const P=$("#svP"),im=P.querySelectorAll
 function closeVm(){$("#vm").hidden=true;$("#vmF").src="about:blank"}
 $("#vmX").onclick=closeVm;$("#vm").addEventListener("click",e=>{if(e.target.id==="vm")closeVm()});
 function closePm(){if($("#pm").hidden)return;$("#pm").hidden=true;$("#pmF").src="about:blank";document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
-let pmIdle;function pmWake(){$("#pm").classList.remove("idle");clearTimeout(pmIdle);pmIdle=setTimeout(()=>$("#pm").classList.add("idle"),2500)}
+let pmIdle;function pmFit(){const b=document.querySelector("#pm .big");if(b)b.style.setProperty("--s",b.clientWidth/400)}
+function pmWake(){pmFit();$("#pm").classList.remove("idle");clearTimeout(pmIdle);pmIdle=setTimeout(()=>$("#pm").classList.add("idle"),2500)}
 $("#pm").addEventListener("pointerdown",pmWake);addEventListener("resize",()=>{if(!$("#pm").hidden)pmWake()});
 $("#pmR").onclick=()=>{const f=$("#pmF"),u=f.src;f.src="about:blank";setTimeout(()=>f.src=u,150)};
 addEventListener("popstate",()=>closePm());
