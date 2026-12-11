@@ -285,7 +285,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #pm .big{position:relative;width:min(100vw,calc((100dvh - 70px) * 16 / 9));aspect-ratio:16/9;overflow:hidden;background:#000}
 #pm .big iframe{position:absolute;top:-30%;left:0;width:100%;height:150%;border:0}
 #pm .tip{color:#fff;opacity:.6;font-size:13px;text-align:center;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))}
-@media (orientation:landscape) and (max-height:520px){#pm .tip{display:none}#pm .hd{position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(rgba(0,0,0,.6),transparent)}#pm .big{width:min(100vw,calc(100dvh * 16 / 9))}}
+@media (orientation:landscape) and (max-height:520px){#pm .tip{display:none}#pm .hd{position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(rgba(0,0,0,.6),transparent)}#pm .stagebig{position:absolute;inset:0}#pm .big{width:max(100vw,calc(100dvh * 16 / 9));flex-shrink:0}#pm .hd{transition:opacity .4s}#pm.idle .hd{opacity:0;pointer-events:none}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));background:var(--dawn);color:#1c2420;padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:70;white-space:nowrap}
 .tk,.btn,.mbtn,.rec,.loop{transition:transform .12s ease}
 .tk:active,.btn:active,.mbtn:active,.rec:active,.loop:active{transform:scale(.97)}
@@ -583,7 +583,7 @@ document.addEventListener("click",e=>{
     $("#svP").innerHTML=Array.from({length:x.slides.n},(_,i)=>`<img loading="lazy" decoding="async" alt="${i+1}쪽" data-n="${i+1}" src="${x.slides.dir}${i+1}.jpg">`).join("");
     $("#svP").scrollTop=0;$("#sv").hidden=false;document.body.style.overflow="hidden";history.pushState({sv:1},"");return}
   if(b.dataset.yt){const id=b.dataset.yt;$("#vmT").textContent=b.dataset.ytt;$("#vmF").src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";$("#vmL").href="https://www.youtube.com/watch?v="+id;$("#vm").hidden=false;return}
-  if(b.dataset.page&&INLINE){e.preventDefault();$("#pmT").textContent=b.dataset.page;$("#pmF").src=b.href;$("#pm").hidden=false;document.body.style.overflow="hidden";history.pushState({pm:1},"");const el=$("#pm");if(el.requestFullscreen&&!/iphone|ipad|ipod/i.test(navigator.userAgent))el.requestFullscreen().catch(()=>{});return}
+  if(b.dataset.page&&INLINE){e.preventDefault();$("#pmT").textContent=b.dataset.page;$("#pmF").src=b.href;$("#pm").hidden=false;pmWake();document.body.style.overflow="hidden";history.pushState({pm:1},"");const el=$("#pm");if(el.requestFullscreen&&!/iphone|ipad|ipod/i.test(navigator.userAgent))el.requestFullscreen().catch(()=>{});return}
   if(b.hasAttribute("data-demo")){curFile=null;$("#mpTitle").textContent="나는 일어섭니다";$("#mpSub").textContent="지난 찬양 · 예시";$("#mpMsg").textContent="미리 보기: 실제 녹음이 올라오면 여기서 반복 재생됩니다.";$("#mp").hidden=false;document.body.classList.add("mp-on");$("#mpPlay").textContent="▶";return}
   if(b.hasAttribute("data-reload")){const f=b.closest(".stage").querySelector("iframe");if(f){const u=f.src;f.src="about:blank";setTimeout(()=>f.src=u,150)}toast("다시 불러오는 중");return}
   if(b.dataset.it){infoTab=b.dataset.it;return render()}
@@ -596,6 +596,8 @@ $("#svP").addEventListener("scroll",()=>{const P=$("#svP"),im=P.querySelectorAll
 function closeVm(){$("#vm").hidden=true;$("#vmF").src="about:blank"}
 $("#vmX").onclick=closeVm;$("#vm").addEventListener("click",e=>{if(e.target.id==="vm")closeVm()});
 function closePm(){if($("#pm").hidden)return;$("#pm").hidden=true;$("#pmF").src="about:blank";document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+let pmIdle;function pmWake(){$("#pm").classList.remove("idle");clearTimeout(pmIdle);pmIdle=setTimeout(()=>$("#pm").classList.add("idle"),2500)}
+$("#pm").addEventListener("pointerdown",pmWake);addEventListener("resize",()=>{if(!$("#pm").hidden)pmWake()});
 $("#pmR").onclick=()=>{const f=$("#pmF"),u=f.src;f.src="about:blank";setTimeout(()=>f.src=u,150)};
 addEventListener("popstate",()=>closePm());
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&!$("#pm").hidden&&history.state&&history.state.pm)history.back()});
