@@ -284,6 +284,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #pm .stagebig{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #pm .big{position:relative;width:min(100vw,calc((100dvh - 70px) * 16 / 9));aspect-ratio:16/9;overflow:hidden;background:#000}
 #pm .big iframe{position:absolute;top:-68px;left:0;width:400px;height:338px;border:0;transform-origin:0 68px;transform:scale(var(--s,1))}
+#pm .big.yt iframe{top:0;left:0;width:100%;height:100%;transform:none}
+#pm .tip .i{display:none}#pm.ios .tip .i{display:inline}#pm.ios .tip .a{display:none}
 #pm .tip{color:#fff;opacity:.6;font-size:13px;text-align:center;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px))}
 @media (orientation:landscape) and (max-height:520px){#pm .tip{display:none}#pm .hd{position:absolute;top:0;left:0;right:0;z-index:2;background:linear-gradient(rgba(0,0,0,.6),transparent)}#pm .stagebig{position:absolute;inset:0}#pm .big{width:min(100vw,calc(100dvh * 16 / 9))}#pm .hd{transition:opacity .4s}#pm.idle .hd{opacity:0;pointer-events:none}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(16px + env(safe-area-inset-top,0px));background:var(--dawn);color:#1c2420;padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:600;z-index:70;white-space:nowrap}
@@ -326,7 +328,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </div></div>
 <div id="sv" hidden><div class="hd"><button id="svX">← 돌아가기</button><span id="svT"></span><small id="svN"></small></div><div class="pages" id="svP"></div></div>
 <div id="vm" hidden><div class="box"><div class="hd" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--leaf);color:#fff;font-weight:600"><span id="vmT"></span><button id="vmX" aria-label="닫기" style="background:none;border:0;color:inherit;font-size:22px;cursor:pointer">✕</button></div><div class="vv"><iframe id="vmF" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="발성 영상"></iframe></div><div class="ft"><a id="vmL" href="#" target="_blank" rel="noopener">유튜브 앱에서 열기 ↗</a></div></div></div>
-<div id="pm" hidden><div class="hd"><button id="pmX">← 돌아가기</button><span id="pmT"></span><button id="pmR" aria-label="다시 불러오기">↻</button></div><div class="stagebig"><div class="big"><iframe id="pmF" src="about:blank" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="파트 연습 플레이어"></iframe></div></div><div class="tip">휴대폰을 가로로 돌리면 악보가 더 크게 보여요</div></div>
+<div id="pm" hidden><div class="hd"><button id="pmX">← 돌아가기</button><span id="pmT"></span><button id="pmR" aria-label="다시 불러오기">↻</button></div><div class="stagebig"><div class="big"><iframe id="pmF" src="about:blank" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; encrypted-media" allowfullscreen title="파트 연습 플레이어"></iframe></div></div><div class="tip"><span class="i">▶를 누르면 악보 영상이 전체 화면으로 열려요 · </span><span class="a"></span>휴대폰을 가로로 돌리면 악보가 더 크게 보여요</div></div>
 
 <script>
 /* ================= 자료 (여기만 고치면 앱이 바뀝니다) ================= */
@@ -352,40 +354,40 @@ const JA="https://joongangart.kr/TheWay/05/";
 function jaTracks(base,ids){const P=["C","S","A","T","B","P","S","A","T","B"];return P.map((p,i)=>({p,midi:i>5?1:0,yt:ids[i]||"",page:base+"pop"+(i+1)+".html"}))}
 const SONGS=[
   {m:1,title:"나는 일어섭니다",meta:"기쁨의 소식 3집 · 08번 · 창단 첫 연주",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/08/",["qVaHTFcDk7A"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/08/",["qVaHTFcDk7A", "J3uWWO608r8", "DlFBA24V8-A", "CEJy0ZEEs3k", "cmWFtL3Zi2o", "NObEyqE0bBg", "8W4V_X4Buu4", "aVASeK2iGcM", "Htmwf4blvNk", "x1U3YTwxhQs"]),
    pts:[],guide:"창단 첫 연주(3부예배)입니다. 찬양가이드는 준비되는 대로 올립니다.",parts:{S:{},A:{},T:{},B:{}}},
   {m:2,title:"옷자락에서 전해지는 사랑",meta:"중앙성가 52집 · 01번",
    tracks:jaTracks("https://joongangart.kr/joongang52/01/",["YIar4gd2dxE","sX8zU8F1KCY","YzgkaFNx5pM","CYIQN-lMBp8","SF8ijTgTTvs","qG00CWMW-68","-TrCQxtWv_4","pvuJ5m6fBxg","511kb1wQWoc","JlFrrq6eqf0"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:3,title:"하늘 소망",meta:"기쁨의 소식 3집 · 05번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/05/",["VDoyZcd7U1o"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/05/",["VDoyZcd7U1o", "ippW88FI-DU", "2z-W_q9B5vA", "U4J8fh-fvBU", "uuzPmu_bz_8", "5BsMeTwh8-A", "FZCEz_ZpEYI", "oHnpa25JZV4", "z21wBBLsjKI", "tcrHRNAccMk"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:4,title:"기뻐하며 왕께 노래 부르리",meta:"기쁨의 소식 3집 · 13번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/13/",["-fyvBCbKYw0"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/13/",["-fyvBCbKYw0", "2CjMaU7adzI", "-gQGlnE6bAM", "H0qLgFyyNUg", "qnUzdfy6Cl4", "Cf1DAqTg_J4", "KE9oyBsxwYM", "moU7hwPY_f8", "sB1PQaBnnwk", "NnA-LnkqMCM"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:5,title:"행복한 가정",meta:"기쁨의 소식 3집 · 12번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/12/",["OOoM4F_J1qM"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/12/",["OOoM4F_J1qM", "NH8noR5wZ-Y", "-OiZy-F-A_Y", "8iM9HdlScs8", "sy19PYozBSg", "gVQBjKj2KjI", "OEgU7jJ008c", "ohdo2HBUXcs", "Z5HC3jt228g", "yGDViqQUC88"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:6,title:"내 안의 작은 빛",meta:"기쁨의 소식 3집 · 15번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/15/",["3gL3Fd5MP28"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/15/",["3gL3Fd5MP28", "HEyf8e78JxA", "SZJ0whP7b_8", "DrD7O_xDhiU", "Jp9n0FU-H-8", "nyTOxZYVg6Y", "t162EPBnqe8", "wNjpUTpAyek", "a-oeSpkMle0", "rq7Tbha-uoQ"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:7,title:"우리는 주의 움직이는 교회",meta:"기쁨의 소식 3집 · 14번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/14/",["a4_z7N3_LOo"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/14/",["a4_z7N3_LOo", "bBdz2B1Sud0", "X7WKxypTmpg", "6dFmpp8QQ7M", "kaUB-4Ct4BU", "cxC1EdPrwxk", "kc1MSFWjtmg", "cM_3_aJ95DE", "6hdsbZlHszQ", "o660pUdLB6I"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:8,title:"너는 내 아들이라",meta:"기쁨의 소식 3집 · 19번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/19/",["wwMcisAYT24"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/19/",["wwMcisAYT24", "kaN6EgoIBTc", "yQnU9BkW-1k", "Dv98BldgbFY", "yy3qEF3XlXA", "QyLxa4Sj58Q", "uQXLve6PCp4", "KQKPboK8MYo", "SmtO70ml47I", "2UtpYKbn1Tg"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:9,title:"그가 오신 이유",meta:"기쁨의 소식 3집 · 20번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/20/",["2OmnCGR8UxM"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/20/",["2OmnCGR8UxM", "zS3lul7bAA0", "T42zeda1jVo", "H8QBBtUM7xY", "laFI9JuCf6s", "hLNMBrjoNP8", "yXVD7UpgWlM", "AU-PywxIFsk", "Mz9DvSArv2k", "2WAAMe-gtWI"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:10,title:"주가 주 되심을",meta:"기쁨의 소식 3집 · 22번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/22/",["ERu5TWlcCR0"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/22/",["ERu5TWlcCR0", "VDaM-YcWegU", "AycE4BkDGpE", "DO3EwHe5CPQ", "ONh5GrFDWeM", "YH4D6poDunI", "oTGmXLmgJVg", "_VmIBTpaLq4", "ZADnlxLB70o", "fHjdYRbeRjU"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:11,title:"예수의 길",meta:"기쁨의 소식 3집 · 26번",
-   tracks:jaTracks("https://joongangart.kr/GoodNews3/26/",["io7uiU-R2mc"]),
+   tracks:jaTracks("https://joongangart.kr/GoodNews3/26/",["io7uiU-R2mc", "41MF4OwfDd4", "oRXs0Cv5wng", "o2D80bOYeI8", "9imL5l_PuMQ", "M2ziZJ6p9O8", "x4qXcfu7_O8", "fYnCgYDe-kc", "x7pM_Mz-qwU", "i4SUFTCZd98"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
   {m:12,title:"나신 왕께 영광을",meta:"중앙성가 52집 · 07번",
-   tracks:jaTracks("https://joongangart.kr/joongang52/07/",["mqzBnVHVJ6o"]),
+   tracks:jaTracks("https://joongangart.kr/joongang52/07/",["mqzBnVHVJ6o", "D8xlTSBPaHs", "VBDDn3oMB7M", "T_nN1IJeyqU", "rKnxFc30suw", "dnvchlkAYkc", "lI2gbba_abo", "p9edGXC-eYs", "j4XvQXOzcSA", "Jahhugk-j38"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}}
 ];
 /* 지난 찬양 녹음: 연주 후 audio 폴더에 '날짜.mp3'로 올리고 한 줄 추가 */
@@ -421,6 +423,7 @@ const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
 const W="일월화수목금토";
 const dn=d=>{const n=Math.round((d-today)/864e5);return n===0?"오늘":n>0?`D-${n}`:"지남"};
 function nextMonth(){for(let m=1;m<=12;m++)if(sch(m).pf>=today)return m;return 12}
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const INLINE=/github\.io$/.test(location.hostname); /* 실제 앱(GitHub Pages)에서만 영상·파트 페이지를 앱 안에 띄움 */
 
 /* ================= 상태 ================= */
@@ -475,7 +478,7 @@ function stage(s,t,key){
   const name=trName(t);
   if(t.mp3)return `<div class="row2"><button class="btn grow" data-mp3="${key}">▶ ${name} 듣기</button>${loopBtn()}</div>`;
   if(t.page&&INLINE)return `<div class="ja"><iframe src="${esc(t.page)}" title="${esc(s.title)} ${name} 연습" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-    <div class="row2"><button class="btn soft" data-reload>↻ 다시 불러오기</button><a class="btn soft grow" href="${esc(t.page)}" target="_blank" rel="noopener" data-page="${esc(s.title)} · ${name}">⤢ 크게 보기</a></div>`;
+    <div class="row2"><button class="btn soft" data-reload>↻ 다시 불러오기</button><a class="btn soft grow" href="${esc(t.page)}" target="_blank" rel="noopener" data-page="${esc(s.title)} · ${name}" data-big="${t.yt||""}">⤢ 크게 보기</a></div>`;
   if(t.yt){
     const src=`https://www.youtube.com/embed/${esc(t.yt)}?playsinline=1&rel=0${autoKey===key?"&autoplay=1":""}&origin=${encodeURIComponent(location.origin)}${loopOn?`&loop=1&playlist=${esc(t.yt)}`:""}`;
     return `${INLINE?`<div class="yt"><iframe src="${src}" referrerpolicy="strict-origin-when-cross-origin" title="${esc(s.title)} ${name}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
@@ -485,7 +488,7 @@ function stage(s,t,key){
   }
   if(t.page)return `${INLINE?`<div class="ja"><iframe src="${esc(t.page)}" title="${esc(s.title)} ${name} 연습" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`
       :`<a class="yt-off" href="${esc(t.page)}" target="_blank" rel="noopener" style="text-decoration:none"><span class="big">▶</span>${esc(s.title)} · ${name}<span style="opacity:.7;font-size:13px">실제 앱에서는 이 자리에 중앙성가 연습 창이 바로 열립니다</span></a>`}
-    <div class="row2"><button class="btn soft" data-reload>↻ 다시 불러오기</button><a class="btn soft grow" href="${esc(t.page)}" target="_blank" rel="noopener" data-page="${esc(s.title)} · ${name}">⤢ 크게 보기</a></div>
+    <div class="row2"><button class="btn soft" data-reload>↻ 다시 불러오기</button><a class="btn soft grow" href="${esc(t.page)}" target="_blank" rel="noopener" data-page="${esc(s.title)} · ${name}" data-big="${t.yt||""}">⤢ 크게 보기</a></div>
     <p class="note">영상 자리에 ‘오류 153’이 보이면 ↻ 다시 불러오기를 눌러 주세요. 중앙성가 쪽 유튜브 일시 오류로, 다시 열면 대부분 재생됩니다.</p>`;
   return "";
 }
@@ -583,7 +586,12 @@ document.addEventListener("click",e=>{
     $("#svP").innerHTML=Array.from({length:x.slides.n},(_,i)=>`<img loading="lazy" decoding="async" alt="${i+1}쪽" data-n="${i+1}" src="${x.slides.dir}${i+1}.jpg">`).join("");
     $("#svP").scrollTop=0;$("#sv").hidden=false;document.body.style.overflow="hidden";history.pushState({sv:1},"");return}
   if(b.dataset.yt){const id=b.dataset.yt;$("#vmT").textContent=b.dataset.ytt;$("#vmF").src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";$("#vmL").href="https://www.youtube.com/watch?v="+id;$("#vm").hidden=false;return}
-  if(b.dataset.page&&INLINE){e.preventDefault();$("#pmT").textContent=b.dataset.page;$("#pmF").src=b.href;$("#pm").hidden=false;pmWake();document.body.style.overflow="hidden";history.pushState({pm:1},"");const el=$("#pm");if(el.requestFullscreen&&!/iphone|ipad|ipod/i.test(navigator.userAgent))el.requestFullscreen().catch(()=>{});return}
+  if(b.dataset.page&&(INLINE||b.dataset.big)){e.preventDefault();const id=b.dataset.big,F=$("#pmF"),big=document.querySelector("#pm .big");
+    $("#pmT").textContent=b.dataset.page;big.classList.toggle("yt",!!id);
+    F.src=id?`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&fs=1&playsinline=${IOS?0:1}&loop=1&playlist=${id}`:b.href;
+    $("#pm").classList.toggle("ios",IOS&&!!id);$("#pm").hidden=false;pmWake();document.body.style.overflow="hidden";history.pushState({pm:1},"");
+    if(!IOS){const el=id?F:$("#pm"),fs=el.requestFullscreen||el.webkitRequestFullscreen;if(fs)try{const r=fs.call(el);if(r&&r.catch)r.catch(()=>{})}catch(_){}}
+    return}
   if(b.hasAttribute("data-demo")){curFile=null;$("#mpTitle").textContent="나는 일어섭니다";$("#mpSub").textContent="지난 찬양 · 예시";$("#mpMsg").textContent="미리 보기: 실제 녹음이 올라오면 여기서 반복 재생됩니다.";$("#mp").hidden=false;document.body.classList.add("mp-on");$("#mpPlay").textContent="▶";return}
   if(b.hasAttribute("data-reload")){const f=b.closest(".stage").querySelector("iframe");if(f){const u=f.src;f.src="about:blank";setTimeout(()=>f.src=u,150)}toast("다시 불러오는 중");return}
   if(b.dataset.it){infoTab=b.dataset.it;return render()}
@@ -601,7 +609,7 @@ function pmWake(){pmFit();$("#pm").classList.remove("idle");clearTimeout(pmIdle)
 $("#pm").addEventListener("pointerdown",pmWake);addEventListener("resize",()=>{if(!$("#pm").hidden)pmWake()});
 $("#pmR").onclick=()=>{const f=$("#pmF"),u=f.src;f.src="about:blank";setTimeout(()=>f.src=u,150)};
 addEventListener("popstate",()=>closePm());
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&!$("#pm").hidden&&history.state&&history.state.pm)history.back()});
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&!$("#pm").hidden&&history.state&&history.state.pm)history.back()}));
 $("#pmX").onclick=()=>{if(history.state&&history.state.pm)history.back();else closePm()};
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 
