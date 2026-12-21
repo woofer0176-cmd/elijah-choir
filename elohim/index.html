@@ -304,6 +304,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .me .days button{flex:1;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;padding:6px 4px;font-size:13.5px;cursor:pointer}
 .me .days button[aria-pressed="true"]{background:rgba(255,255,255,.25);border-color:#fff;font-weight:700}
 .me .undo{background:none;border:0;color:#fff;opacity:.85;text-decoration:underline;font-size:13.5px;cursor:pointer;align-self:center}
+.me .psong{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:16px;padding:8px}
+.me .psong>div{flex:1;text-align:center;line-height:1.3;min-width:0}
+.me .psong small{display:block;font-size:12.5px;opacity:.8}
+.me .psong b{font-family:var(--f-display);font-size:18px}
+.me .psong button{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:18px;cursor:pointer}
+.me .psong button[disabled]{opacity:.3;cursor:default}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
 .cal span{opacity:.7}
 .cal i{font-style:normal;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:12.5px;background:rgba(255,255,255,.08)}
@@ -311,9 +317,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .cal i.td{outline:2px solid #fff}
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pick button{border:1px solid var(--edge);background:var(--paper);box-shadow:var(--sh1);border-radius:14px;padding:11px 4px;font-size:15.5px;font-weight:600;cursor:pointer}
-.mnav{display:flex;align-items:center;gap:6px}
-.mnav button{border:1px solid var(--edge);background:var(--paper);border-radius:999px;width:32px;height:32px;cursor:pointer;box-shadow:var(--sh1)}
-.mnav b{min-width:74px;text-align:center;font-size:15px}
 .rank{display:flex;align-items:center;gap:10px;padding-block:9px;border-top:1px solid var(--line)}
 .rank:first-child{border-top:0}
 .rank .no{width:28px;text-align:center;font-weight:700;color:var(--muted);flex-shrink:0;font-variant-numeric:tabular-nums}
@@ -610,56 +613,58 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const daysAgo=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d};
 let pMe=ls.get(PK.me,""), pRecs=ls.get(PRACTICE_URL?PK.cache:PK.local,[]), pDay=0, pBusy=false, pState=PRACTICE_URL?"loading":"local", pPick=false;
-let pYM=ymd(today).slice(0,7);
+let pSong=nextMonth();
+const songOf=m=>SONGS.find(x=>x.m===m);
 if(pMe&&!MEMBERS.some(m=>m[0]===pMe))pMe="";
 async function pApi(q){
   const u=PRACTICE_URL+"?"+new URLSearchParams({...q,t:Date.now()});
   const r=await fetch(u,{cache:"no-store",redirect:"follow"});const j=await r.json();
   if(!j.ok)throw new Error(j.error||"fail");return j.records||[];
 }
-function pSave(recs){pRecs=recs.filter(r=>r&&r.n&&/^\d{4}-\d{2}-\d{2}$/.test(r.d));ls.set(PRACTICE_URL?PK.cache:PK.local,pRecs)}
+function pSave(recs){pRecs=recs.map(r=>r&&({...r,s:+r.s||0})).filter(r=>r&&r.n&&/^\d{4}-\d{2}-\d{2}$/.test(r.d));ls.set(PRACTICE_URL?PK.cache:PK.local,pRecs)}
 async function pLoad(){if(!PRACTICE_URL)return;try{pSave(await pApi({action:"list"}));pState="ok"}catch(e){pState="err"}if(tab()==="prac")render()}
-const pHas=(n,d)=>pRecs.some(r=>r.n===n&&r.d===d);
+const pHas=(n,d,m)=>pRecs.some(r=>r.n===n&&r.d===d&&r.s===m);
 async function pToggle(){
-  if(!pMe||pBusy)return;const d=ymd(daysAgo(pDay)),undo=pHas(pMe,d),part=(MEMBERS.find(m=>m[0]===pMe)||[])[1]||"";
+  if(!pMe||pBusy)return;const d=ymd(daysAgo(pDay)),sg=pSong,undo=pHas(pMe,d,sg),part=(MEMBERS.find(m=>m[0]===pMe)||[])[1]||"";
   const before=pRecs.slice();
-  pSave(undo?pRecs.filter(r=>!(r.n===pMe&&r.d===d)):[...pRecs,{d,n:pMe,p:part}]);
-  toast(undo?"기록을 지웠어요":pDay?`${md(daysAgo(pDay))} 연습을 기록했어요 👏`:"오늘도 수고하셨어요! 👏");
+  pSave(undo?pRecs.filter(r=>!(r.n===pMe&&r.d===d&&r.s===sg)):[...pRecs,{d,n:pMe,p:part,s:sg}]);
+  toast(undo?"기록을 지웠어요":`${sg}월곡 연습 기록! 수고하셨어요 👏`);
   if(!PRACTICE_URL)return render();
   pBusy=true;render();
-  try{pSave(await pApi({action:undo?"remove":"add",name:pMe,part,date:d}));pState="ok"}
+  try{pSave(await pApi({action:undo?"remove":"add",name:pMe,part,date:d,song:sg,title:(songOf(sg)||{}).title||""}));pState="ok"}
   catch(e){pSave(before);pState="err";toast("저장하지 못했어요. 인터넷 연결을 확인해 주세요")}
   pBusy=false;render();
 }
-function pCount(ym){const c={};MEMBERS.forEach(m=>c[m[0]]=0);pRecs.forEach(r=>{if((!ym||r.d.startsWith(ym))&&r.n in c)c[r.n]++});return c}
+function pCount(sg){const c={};MEMBERS.forEach(m=>c[m[0]]=0);pRecs.forEach(r=>{if((!sg||r.s===sg)&&r.n in c)c[r.n]++});return c}
 V.prac=()=>{
   if(!pMe||pPick){const g=["S","A","T","B","P"].map(p=>[p,MEMBERS.filter(m=>m[1]===p).map(m=>m[0]).sort((a,b)=>a.localeCompare(b,"ko"))]).filter(x=>x[1].length);
     return `<section class="sec"><div class="sec-h"><h2>내 이름을 골라 주세요</h2>${pMe?`<button class="btn soft" data-pcancel style="padding:6px 12px;font-size:14px">취소</button>`:""}</div>
       <p class="note">한 번 고르면 이 휴대폰이 기억해요. 다른 분 이름은 누르지 말아 주세요 🙏</p>
       ${g.map(([p,ns])=>`<div class="yr">${PARTS[p]}</div><div class="pick">${ns.map(n=>`<button data-pme="${esc(n)}">${esc(n)}</button>`).join("")}</div>`).join("")}</section>`}
-  const ym=ymd(today).slice(0,7),mon=pCount(ym),all=pCount(""),dsel=ymd(daysAgo(pDay)),done=pHas(pMe,dsel);
+  const ym=ymd(today).slice(0,7),so=songOf(pSong),cur=pCount(pSong),all=pCount(0),dsel=ymd(daysAgo(pDay)),done=pHas(pMe,dsel,pSong);
   const y=today.getFullYear(),m=today.getMonth(),first=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate();
-  const mine=new Set(pRecs.filter(r=>r.n===pMe&&r.d.startsWith(ym)).map(r=>+r.d.slice(8)));
+  const mine=new Set(pRecs.filter(r=>r.n===pMe&&r.s===pSong&&r.d.startsWith(ym)).map(r=>+r.d.slice(8)));
   const cal=`<div class="cal">${[..."일월화수목금토"].map(w=>`<span>${w}</span>`).join("")}${"<b></b>".repeat(first)}${Array.from({length:nd},(_,i)=>`<i class="${mine.has(i+1)?"on":""} ${i+1===today.getDate()?"td":""}">${i+1}</i>`).join("")}</div>`;
-  const [ry,rm]=pYM.split("-").map(Number),rc=pCount(pYM),max=Math.max(1,...Object.values(rc));
-  const rows=MEMBERS.map(([n,p])=>({n,p,c:rc[n]})).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,"ko"));
+  const max=Math.max(1,...Object.values(cur));
+  const rows=MEMBERS.map(([n,p])=>({n,p,c:cur[n]})).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,"ko"));
   let rk=0,prev=-1;rows.forEach((r,i)=>{if(r.c!==prev){rk=i+1;prev=r.c}r.r=r.c?rk:0});
   const medal=r=>r.r===1?"🥇":r.r===2?"🥈":r.r===3?"🥉":r.r||"·";
-  const total=Object.values(rc).reduce((a,b)=>a+b,0),act=rows.filter(r=>r.c).length;
+  const total=Object.values(cur).reduce((a,b)=>a+b,0),act=rows.filter(r=>r.c).length;
   const st=pState==="local"?"아직 구글 시트가 연결되지 않아 <b>이 휴대폰에만</b> 저장돼요. 순위도 이 휴대폰 기록만 보여요.":pState==="loading"?"기록을 불러오는 중…":pState==="err"?"구글 시트에 연결하지 못했어요. 잠시 후 <button class=\"undo\" style=\"color:var(--leaf)\" data-preload>다시 시도</button>":"모두의 기록이 구글 시트에 함께 저장돼요.";
+  const dl=pDay?md(daysAgo(pDay))+" ":"오늘 ";
   return `
   <section class="me">
     <div class="who"><b>${esc(pMe)} 님</b><button data-pchange>이름 바꾸기</button></div>
-    <div class="stat"><div><small>${m+1}월 연습</small><b>${mon[pMe]||0}</b>회</div><div><small>지금까지</small><b>${all[pMe]||0}</b>회</div></div>
+    <div class="psong"><button data-psong="-1" aria-label="이전 곡" ${pSong<=1?"disabled":""}>‹</button><div><small>${pSong}월 연주곡${pSong===nextMonth()?" · 지금 준비 중":""}</small><b>${esc(so?so.title:"곡 미정")}</b></div><button data-psong="1" aria-label="다음 곡" ${pSong>=12?"disabled":""}>›</button></div>
+    <div class="stat"><div><small>이 곡 연습</small><b>${cur[pMe]||0}</b>회</div><div><small>모든 곡 합계</small><b>${all[pMe]||0}</b>회</div></div>
     <div class="days" role="group" aria-label="연습한 날">${["오늘","어제","그제"].map((l,i)=>`<button data-pday="${i}" aria-pressed="${pDay===i}">${l} ${md(daysAgo(i))}</button>`).join("")}</div>
-    <button class="go ${done?"done":""}" data-pgo ${pBusy?"disabled":""}>${pBusy?"저장하는 중…":done?`✓ ${pDay?md(daysAgo(pDay))+" ":"오늘 "}연습 기록됨`:`🎵 ${pDay?md(daysAgo(pDay))+"에 ":"오늘 "}연습했어요`}</button>
+    <button class="go ${done?"done":""}" data-pgo ${pBusy?"disabled":""}>${pBusy?"저장하는 중…":done?`✓ ${dl}${pSong}월곡 연습 기록됨`:`🎵 ${dl}${pSong}월곡 연습했어요`}</button>
     ${done&&!pBusy?`<button class="undo" data-pgo>잘못 눌렀어요 (기록 지우기)</button>`:""}
     ${cal}
   </section>
-  <section class="sec"><div class="sec-h"><h2>연습 순위</h2>
-    <div class="mnav"><button data-pym="-1" aria-label="이전 달">‹</button><b>${ry}년 ${rm}월</b><button data-pym="1" aria-label="다음 달">›</button></div></div>
+  <section class="sec"><div class="sec-h"><h2>${pSong}월곡 연습 순위</h2><span class="small muted">「${esc(so?so.title:"")}」</span></div>
     <div class="rows">${rows.map(r=>`<div class="rank ${r.n===pMe?"mine":""}"><span class="no">${medal(r)}</span><span class="nm">${esc(r.n)}<small>${PARTS[r.p]}</small></span><span class="bar"><i class="${r.p}" style="width:${r.c/max*100}%"></i></span><span class="c">${r.c}회</span></div>`).join("")}</div>
-    <p class="note">${rm}월 · ${act}명이 모두 ${total}번 연습했어요. 하루에 한 번만 셉니다.</p>
+    <p class="note">${pSong}월곡을 ${act}명이 모두 ${total}번 연습했어요. 한 곡은 하루에 한 번만 셉니다. 위의 ‹ › 로 다른 달 곡을 볼 수 있어요.</p>
   </section>
   <p class="pstat">${st}</p>`;
 };
@@ -703,7 +708,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.pday){pDay=+b.dataset.pday;return render()}
   if(b.hasAttribute("data-pgo"))return pToggle();
   if(b.hasAttribute("data-preload")){pState="loading";render();return pLoad()}
-  if(b.dataset.pym){const[y,m]=pYM.split("-").map(Number),d=new Date(y,m-1+ +b.dataset.pym,1);pYM=ymd(d).slice(0,7);return render()}
+  if(b.dataset.psong){pSong=Math.min(12,Math.max(1,pSong+ +b.dataset.psong));return render()}
 });
 function closeSv(){if($("#sv").hidden)return;$("#sv").hidden=true;$("#svP").innerHTML="";document.body.style.overflow=""}
 $("#svX").onclick=()=>{if(history.state&&history.state.sv)history.back();else closeSv()};

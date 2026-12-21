@@ -11,7 +11,7 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET);
   if (!sh) {
     sh = ss.insertSheet(SHEET);
-    sh.appendRow(['기록 시각', '연습한 날', '이름', '파트']);
+    sh.appendRow(['기록 시각', '연습한 날', '이름', '파트', '곡(월)', '곡 제목']);
     sh.setFrozenRows(1);
     sh.getRange('B:B').setNumberFormat('@'); // 날짜를 글자 그대로 저장
   }
@@ -26,8 +26,8 @@ function day_(v) {
 function list_(sh) {
   const n = sh.getLastRow();
   if (n < 2) return [];
-  return sh.getRange(2, 2, n - 1, 3).getValues()
-    .map(r => ({ d: day_(r[0]), n: String(r[1]).trim(), p: String(r[2]).trim() }))
+  return sh.getRange(2, 2, n - 1, 4).getValues()
+    .map(r => ({ d: day_(r[0]), n: String(r[1]).trim(), p: String(r[2]).trim(), s: Number(r[3]) || 0 }))
     .filter(r => r.n && /^\d{4}-\d{2}-\d{2}$/.test(r.d));
 }
 
@@ -44,17 +44,18 @@ function doGet(e) {
     if (p.action === 'add' || p.action === 'remove') {
       const name = String(p.name || '').trim().slice(0, 20);
       const date = String(p.date || '').trim();
+      const song = Number(p.song) || 0; // 몇 월 연주곡인지 (1~12)
       if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return out_({ ok: false, error: 'bad input' });
       const rows = list_(sh);
       if (p.action === 'add') {
-        // 같은 사람·같은 날은 한 번만 기록
-        if (!rows.some(r => r.n === name && r.d === date)) {
-          sh.appendRow([new Date(), date, name, String(p.part || '').slice(0, 2)]);
+        // 같은 사람·같은 날·같은 곡은 한 번만 기록
+        if (!rows.some(r => r.n === name && r.d === date && r.s === song)) {
+          sh.appendRow([new Date(), date, name, String(p.part || '').slice(0, 2), song, String(p.title || '').slice(0, 40)]);
           sh.getRange(sh.getLastRow(), 2).setNumberFormat('@').setValue(date);
         }
       } else {
         for (let i = rows.length - 1; i >= 0; i--) {
-          if (rows[i].n === name && rows[i].d === date) sh.deleteRow(i + 2);
+          if (rows[i].n === name && rows[i].d === date && rows[i].s === song) sh.deleteRow(i + 2);
         }
       }
     }
