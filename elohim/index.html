@@ -399,13 +399,16 @@ function jaTracks(base,ids){const P=["C","S","A","T","B","P","S","A","T","B"];re
 const SONGS=[
   {m:1,title:"나는 일어섭니다",meta:"기쁨의 소식 3집 · 08번 · 창단 첫 연주",
    tracks:jaTracks("https://joongangart.kr/GoodNews3/08/",["qVaHTFcDk7A", "J3uWWO608r8", "DlFBA24V8-A", "CEJy0ZEEs3k", "cmWFtL3Zi2o", "NObEyqE0bBg", "8W4V_X4Buu4", "aVASeK2iGcM", "Htmwf4blvNk", "x1U3YTwxhQs"]),
-   pts:[],guide:"창단 첫 연주(3부예배)입니다. 찬양가이드는 준비되는 대로 올립니다.",parts:{S:{},A:{},T:{},B:{}}},
+   pts:["1마디 첫 소리: 다 같이 숨 쉬고 첫 음 ‘나’를 정확히","30~33마디 소프라노 홀로 멜로디 · 나머지는 “우~” 받침 (sub.p)","61→62마디 반음 올라가는 조바꿈(A♭→A) · 62마디 ff도 밀지 않기","남성 70% 볼륨 · 받침은 지휘자 손에 맞춰 다 같이"],
+   gl:1,guide:"창단 첫 연주(3부예배)입니다. 어둠과 절망 속에서도 주님 때문에 다시 일어나 예배의 자리로 나아가겠다는 ‘다짐의 노래’예요. 처음엔 씩씩하게, 마지막 “나는 일어섭니다”는 조용한 확신으로 부릅니다.",parts:{S:{},A:{},T:{},B:{}}},
   {m:2,title:"옷자락에서 전해지는 사랑",meta:"중앙성가 52집 · 01번",
    tracks:jaTracks("https://joongangart.kr/joongang52/01/",["YIar4gd2dxE","sX8zU8F1KCY","YzgkaFNx5pM","CYIQN-lMBp8","SF8ijTgTTvs","qG00CWMW-68","-TrCQxtWv_4","pvuJ5m6fBxg","511kb1wQWoc","JlFrrq6eqf0"]),
-   pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
+   pts:["5~29마디(절망)는 충분히 작게 → 30마디 후렴 “주님을 만났네”는 환하게","남성 메아리(“주님을 / 만났네”)는 쉼표 뒤 정확히, 여성보다 한 단계 작게","50~59마디 솔로는 rubato 독백하듯이 · 59마디 Choir f로 B♭장조","78마디 ‘사랑’ 늘임표 → 79마디 mp 조용한 “나 찬양해”"],
+   gl:1,guide:"마가복음 5장 혈루증 앓던 여인의 이야기예요. 절망 → 소문 → 옷자락에 손을 뻗음 → 주님을 만남 → 찬양의 순서로 흐릅니다. 앞부분의 어둠과 후렴의 빛, 그 대비가 이 곡의 생명입니다.",parts:{S:{},A:{},T:{},B:{}}},
   {m:3,title:"하늘 소망",meta:"기쁨의 소식 3집 · 05번",
    tracks:jaTracks("https://joongangart.kr/GoodNews3/05/",["VDoyZcd7U1o", "ippW88FI-DU", "2z-W_q9B5vA", "U4J8fh-fvBU", "uuzPmu_bz_8", "5BsMeTwh8-A", "FZCEz_ZpEYI", "oHnpa25JZV4", "z21wBBLsjKI", "tcrHRNAccMk"]),
-   pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
+   pts:["24마디 숨표(’) 뒤 ‘주님’ 첫 소리를 부드럽게, 다 같이","57~71마디 찬송 「내 평생에 가는 길」 2분음표는 곧은 소리로 끝까지","62·63·67마디 임시표(♯·♮) 음정 따로 연습 (특히 남성)","72→73마디 반음 위(D→E♭) 조바꿈 · 마지막 화음 작아지지 않게"],
+   gl:1,guide:"땅에 살지만 하늘에 소망을 둔 순례자의 노래예요. 먼저 간 그리운 얼굴들과 아버지의 품을 기다리며 주님과 함께 걷겠다는 고백입니다. 57~71마디에 찬송 「내 평생에 가는 길」이 들어 있어요.",parts:{S:{},A:{},T:{},B:{}}},
   {m:4,title:"기뻐하며 왕께 노래 부르리",meta:"기쁨의 소식 3집 · 13번",
    tracks:jaTracks("https://joongangart.kr/GoodNews3/13/",["-fyvBCbKYw0", "2CjMaU7adzI", "-gQGlnE6bAM", "H0qLgFyyNUg", "qnUzdfy6Cl4", "Cf1DAqTg_J4", "KE9oyBsxwYM", "moU7hwPY_f8", "sB1PQaBnnwk", "NnA-LnkqMCM"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
@@ -442,6 +445,7 @@ const RECORDINGS=[
 const LIBRARY=[
   /* {cat:"안내·기타",title:"제목",note:"설명",url:"files/파일.pdf"} */
   {cat:"발성·딕션",title:"아름다운 소리 · 발성 테크닉 & 트레이닝",note:"4주 과정 · 호흡, 공명, 성구, 실전 발성 · 84쪽 · 앱 안에서 넘겨 보기",url:"files/voice-training.pdf",slides:{dir:"files/voice/",n:84}},
+  {cat:"안내·기타",title:"지휘 가이드 · 1~3월 찬양",note:"곡 해석 · 마디별 지도 · 파트별 자세·호흡·발성·포지션·악상·표현·발음",url:"guide.html"},
   {cat:"발성·딕션",title:"발성 테크닉 & 트레이닝 (원본 PPT)",note:"파워포인트 파일 · 21MB · 휴대폰에 내려받기",url:"files/voice-training.pptx",dl:1},
 ];
 /* 발성 영상: 「발성 테크닉 & 트레이닝」 PPT 속 유튜브 영상 (쪽=PPT 쪽수) */
@@ -506,7 +510,8 @@ function songCard(s,key){
     <div class="stage">${stage(s,t,key)}</div>
     ${s.pts&&s.pts.length?`<ul class="pts"><li class="h" style="display:block">연습 포인트</li>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
     ${s.guide?`<details class="guide"><summary>찬양가이드 · 전체</summary><p>${esc(s.guide)}</p></details>`:""}
-    ${s.parts?partGuides(s,t):""}
+    ${s.gl?`<a class="btn" href="guide.html#m${s.m}-${t.p==="C"||t.p==="P"?"S":t.p}" style="text-decoration:none">📖 지휘 가이드 · 파트별로 자세히 보기</a>`:""}
+    ${s.parts&&!s.gl?partGuides(s,t):""}
   </article>`;
 }
 const GORDER=["발성","딕션","호흡","음정","표현"];
