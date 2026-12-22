@@ -125,6 +125,24 @@ main{display:flex;flex-direction:column;gap:22px;padding-top:20px}
 .pts .h{font-size:13px;font-weight:700;color:var(--dawn);letter-spacing:.04em}
 .pts li{font-size:15px;display:flex;gap:7px;line-height:1.5}
 .pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dawn);margin-top:8px;flex-shrink:0}
+.gx li{display:block!important;padding-left:13px;position:relative}.gx li::before{position:absolute;left:0;top:0}
+.gx li b{color:var(--ink)}
+details.cg .gx{padding:4px 0 2px}details.cg h4{margin:12px 0 4px;font-size:14px;color:var(--leaf)}
+details.cg ul{margin:0;padding-left:18px}details.cg li{display:list-item!important;padding-left:0;margin:5px 0;font-size:15px;line-height:1.55}details.cg li::before{display:none}
+.gmap{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45}
+.gmap th,.gmap td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.gmap th{font-size:12px;color:var(--muted);font-weight:600}.gmap td:first-child{white-space:nowrap;font-weight:700;color:var(--leaf)}
+.who{display:inline-block;white-space:nowrap;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 5px;margin:1px 2px 1px 0;color:#fff;background:var(--c)}
+.who.S{background:var(--s)}.who.A{background:var(--a)}.who.T{background:var(--t)}.who.B{background:var(--b)}.who.P{background:var(--pi)}
+.dyn{font-style:italic;font-weight:700;font-family:Georgia,serif;color:var(--dawn);white-space:nowrap}
+.gx .m{display:inline-block;font-size:12px;font-weight:700;color:var(--leaf);background:var(--leaf-soft);border-radius:6px;padding:0 6px;margin-right:3px;white-space:nowrap}
+.gx .easy{display:block;margin-top:3px;font-size:14px;color:var(--muted)}.gx .easy::before{content:"👉 쉽게: ";font-weight:700;color:var(--dawn)}
+.lk{display:inline-flex;align-items:center;gap:3px;font:600 13px/1.6 var(--f-body);border-radius:999px;padding:0 9px;margin:2px 2px;cursor:pointer;border:0;vertical-align:1px}
+.lk.s{background:var(--leaf-soft);color:var(--leaf)}.lk.s::before{content:"📘"}
+.lk.v{background:#fde3e3;color:#b3261e}.lk.v::before{content:"▶"}
+.lk.t{background:var(--dawn-soft);color:#b0581b}.lk.t::before{content:"🎧"}
+.lk.g{background:var(--dawn-soft);color:#b0581b}.lk.g::before{content:"↪"}
+@media (prefers-color-scheme:dark){.lk.v{background:#3a1d1d;color:#f3a29b}.lk.t,.lk.g{color:var(--dawn)}}
 .pg{display:flex;flex-direction:column;gap:7px}
 .pg .lbl{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:2px 0 0 2px}
 details.pt{border-radius:14px;background:color-mix(in srgb,var(--p) 7%,var(--paper));border:1.5px solid color-mix(in srgb,var(--p) 30%,transparent);overflow:hidden}
@@ -399,13 +417,16 @@ function jaTracks(base,ids){const P=["C","S","A","T","B","P","S","A","T","B"];re
 const SONGS=[
   {m:1,title:"나는 일어섭니다",meta:"기쁨의 소식 3집 · 08번 · 창단 첫 연주",
    tracks:jaTracks("https://joongangart.kr/GoodNews3/08/",["qVaHTFcDk7A", "J3uWWO608r8", "DlFBA24V8-A", "CEJy0ZEEs3k", "cmWFtL3Zi2o", "NObEyqE0bBg", "8W4V_X4Buu4", "aVASeK2iGcM", "Htmwf4blvNk", "x1U3YTwxhQs"]),
-   pts:[],guide:"창단 첫 연주(3부예배)입니다. 찬양가이드는 준비되는 대로 올립니다.",parts:{S:{},A:{},T:{},B:{}}},
+   pts:["1마디 첫 소리: 다 같이 숨 쉬고 첫 음 ‘나’를 정확히","30~33마디 소프라노 홀로 멜로디 · 나머지는 “우~” 받침 (sub.p)","61→62마디 반음 올라가는 조바꿈(A♭→A) · 62마디 ff도 밀지 않기","남성 70% 볼륨 · 받침은 지휘자 손에 맞춰 다 같이"],
+   guide:"창단 첫 연주(3부예배)입니다. 어둠과 절망 속에서도 주님 때문에 다시 일어나 예배의 자리로 나아가겠다는 ‘다짐의 노래’예요. 처음엔 씩씩하게, 마지막 “나는 일어섭니다”는 조용한 확신으로 부릅니다.",parts:{S:{},A:{},T:{},B:{}}},
   {m:2,title:"옷자락에서 전해지는 사랑",meta:"중앙성가 52집 · 01번",
    tracks:jaTracks("https://joongangart.kr/joongang52/01/",["YIar4gd2dxE","sX8zU8F1KCY","YzgkaFNx5pM","CYIQN-lMBp8","SF8ijTgTTvs","qG00CWMW-68","-TrCQxtWv_4","pvuJ5m6fBxg","511kb1wQWoc","JlFrrq6eqf0"]),
-   pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
+   pts:["5~29마디(절망)는 충분히 작게 → 30마디 후렴 “주님을 만났네”는 환하게","남성 메아리(“주님을 / 만났네”)는 쉼표 뒤 정확히, 여성보다 한 단계 작게","50~59마디 솔로는 rubato 독백하듯이 · 59마디 Choir f로 B♭장조","78마디 ‘사랑’ 늘임표 → 79마디 mp 조용한 “나 찬양해”"],
+   guide:"마가복음 5장 혈루증 앓던 여인의 이야기예요. 절망 → 소문 → 옷자락에 손을 뻗음 → 주님을 만남 → 찬양의 순서로 흐릅니다. 앞부분의 어둠과 후렴의 빛, 그 대비가 이 곡의 생명입니다.",parts:{S:{},A:{},T:{},B:{}}},
   {m:3,title:"하늘 소망",meta:"기쁨의 소식 3집 · 05번",
    tracks:jaTracks("https://joongangart.kr/GoodNews3/05/",["VDoyZcd7U1o", "ippW88FI-DU", "2z-W_q9B5vA", "U4J8fh-fvBU", "uuzPmu_bz_8", "5BsMeTwh8-A", "FZCEz_ZpEYI", "oHnpa25JZV4", "z21wBBLsjKI", "tcrHRNAccMk"]),
-   pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
+   pts:["24마디 숨표(’) 뒤 ‘주님’ 첫 소리를 부드럽게, 다 같이","57~71마디 찬송 「내 평생에 가는 길」 2분음표는 곧은 소리로 끝까지","62·63·67마디 임시표(♯·♮) 음정 따로 연습 (특히 남성)","72→73마디 반음 위(D→E♭) 조바꿈 · 마지막 화음 작아지지 않게"],
+   guide:"땅에 살지만 하늘에 소망을 둔 순례자의 노래예요. 먼저 간 그리운 얼굴들과 아버지의 품을 기다리며 주님과 함께 걷겠다는 고백입니다. 57~71마디에 찬송 「내 평생에 가는 길」이 들어 있어요.",parts:{S:{},A:{},T:{},B:{}}},
   {m:4,title:"기뻐하며 왕께 노래 부르리",meta:"기쁨의 소식 3집 · 13번",
    tracks:jaTracks("https://joongangart.kr/GoodNews3/13/",["-fyvBCbKYw0", "2CjMaU7adzI", "-gQGlnE6bAM", "H0qLgFyyNUg", "qnUzdfy6Cl4", "Cf1DAqTg_J4", "KE9oyBsxwYM", "moU7hwPY_f8", "sB1PQaBnnwk", "NnA-LnkqMCM"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}},
@@ -434,6 +455,9 @@ const SONGS=[
    tracks:jaTracks("https://joongangart.kr/joongang52/07/",["mqzBnVHVJ6o", "D8xlTSBPaHs", "VBDDn3oMB7M", "T_nN1IJeyqU", "rKnxFc30suw", "dnvchlkAYkc", "lI2gbba_abo", "p9edGXC-eYs", "j4XvQXOzcSA", "Jahhugk-j38"]),
    pts:[],guide:"",parts:{S:{},A:{},T:{},B:{}}}
 ];
+/* 1~3월 지휘 가이드 데이터 (공통: story·map / 파트별: parts, GGOAL=파트별 1분기 목표) */
+const GGOAL={"S": {"t": "소프라노 · 1분기 목표: ‘한 사람 소리’ 만들기", "d": ["소프라노는 <b>멜로디(주선율)</b>입니다. 회중이 듣는 노래가 곧 소프라노 소리예요. 8명이 <b>한 사람처럼</b> 들리는 것이 목표입니다.", "젊은 목소리는 밝고 곧게, 연륜 있는 목소리는 따뜻하지만 떨림(비브라토)이 넓어지기 쉬워요. 그래서 <b>호흡과 발성을 같은 방법</b>으로 맞추는 것이 이번 분기의 가장 큰 숙제입니다.", "<b>세 가지 약속</b> ① 숨은 같은 곳에서 같이 마신다 ② 첫 소리는 ‘살짝 작게, 정확한 음’으로 시작한다 ③ 긴 음에서는 떨림을 줄이고 곧게 편다.", "젊은 분: 소리를 앞으로 ‘쏘지’ 말고 둥글게 · 연륜 있는 분: 숨을 아랫배로 더 받쳐서 떨림을 좁히기. [[s57|비브라토 57쪽]] [[s79|나이 들어도 건강한 목소리 79쪽]] [[v:Lsr7Z4xZtOU|나이와 목소리 영상]]", "자리 배치 제안: 비브라토가 적은 분과 넓은 분을 <b>번갈아</b> 세우면 소리가 빨리 섞입니다. [[s64|블렌딩 팁 64쪽]]"]}, "A": {"t": "알토 · 1분기 목표: ‘적지만 단단한 화음의 허리’", "d": ["알토는 5명(소프라노 8명보다 적어요)입니다. 그래서 크게 부르는 것보다 <b>정확하고 또렷하게</b> 부르는 것이 훨씬 잘 들립니다. 음이 맞으면 작은 소리도 화음 속에서 ‘반짝’ 하고 살아나요.", "알토는 <b>화음의 허리</b>예요. 소프라노(위)와 남성(아래) 사이를 이어 붙이는 접착제입니다. 알토가 빠지면 화음이 ‘텅’ 빈 소리가 됩니다.", "<b>세 가지 약속</b> ① 내 음을 피아노로 먼저 확인하고 시작 ② 소프라노와 <b>박자·받침을 똑같이</b> ③ 흉성(가슴 소리)으로 밀지 않고 가볍게 섞인 소리로.", "자리 배치 제안: 알토 5명은 <b>한 덩어리로 붙어서</b>, 소프라노와 테너 사이 가운데에 서세요. 테너와 가까우면 화음을 듣기 쉬워요.", "여성 유니즌(소프라노와 같은 멜로디) 구간에서는 알토가 <b>아래 받침</b>을 맡아 소리를 두툼하게 해 줍니다. [[s63|파트별 지도 포인트 63쪽]]"]}, "T": {"t": "테너 · 1분기 목표: ‘절제’와 ‘정확한 음정’", "d": ["테너 4명은 남성 소리의 <b>윗부분</b>, 화음의 색깔을 정해요. 이번 분기에는 크게보다 <b>정확하게, 70% 힘으로</b>가 원칙입니다.", "남성 소리는 조금만 힘을 줘도 전체를 덮어 버려요. ‘<b>내 소리보다 옆 사람 소리가 더 크게 들리게</b>’ 부르면 딱 맞습니다. [[s64|블렌딩 64쪽]]", "<b>세 가지 약속</b> ① 첫 음은 피아노 음을 ‘듣고 나서’ 낸다 ② 높은 음(미~솔)은 목을 조이지 말고 ‘어’ 쪽으로 둥글게 덮는다 ③ 내려가는 음은 ‘높게 생각’하며 내려간다.", "음정이 어려우면 MIDI 음원으로 <b>음만 먼저</b> 익히세요. 가사는 음이 확실해진 다음에 붙입니다. [[s77|음정이 떨어질 때 77쪽]] [[v:aj4nz7of-Vo|합창 음정 훈련 영상]]"]}, "B": {"t": "베이스 · 1분기 목표: ‘바닥은 단단하게, 소리는 부드럽게’", "d": ["베이스 3명은 건물의 <b>바닥(기초)</b>이에요. 바닥이 흔들리면 위의 모든 음이 같이 흔들립니다. 음정이 정확하면 화음 전체가 맑아져요.", "힘 있는 소리 = 큰 소리가 아닙니다. <b>숨을 단단히 받치고 목은 편하게</b> 하면 작은 힘으로도 깊고 넓은 소리가 납니다.", "<b>세 가지 약속</b> ① 낮은 음에서 턱을 누르거나 목을 짓누르지 않기 ② 한 음을 끝까지 같은 높이로 ‘평평하게’ 유지 ③ 화음이 바뀌는 첫 음은 정확히 착지.", "낮은 음에서 소리가 ‘웅웅’ 뭉치면 입 안을 하품처럼 열고 소리를 입술 앞으로 보내세요. [[s23|목 열기 23쪽]] [[s77|음정 77쪽]] [[v:faKl9IqRPOo|플랫 고치기 영상]]"]}};
+const GUIDE={"1": {"story": ["이 곡은 <b>‘다짐의 노래’</b>입니다. 어둠과 절망 속에서도 주님이 붙드시니 다시 일어나 <b>예배의 자리로 나아가겠다</b>는 고백이에요.", "엘로힘이 처음으로 부르는 곡이라 가사가 곧 우리 중창단의 고백이 됩니다. “나는 일어섭니다”는 <b>힘자랑이 아니라</b> 주님 때문에 일어서는 겸손한 확신입니다.", "곡의 흐름: <b>힘찬 고백(후렴)</b> → 남성이 어둠을, 여성이 절망을 노래(1절) → 소프라노가 조용히 다시 고백 → 조금 빨라진 2절 → 반음 올라가 <b>가장 큰 고백</b> → 마지막엔 작게 “나는 일어섭니다”로 조용한 확신을 남깁니다.", "<b>쉽게 말하면:</b> 넘어졌던 아이가 아빠 손을 잡고 “나 다시 일어날래!” 하고 말하는 노래예요. 처음엔 씩씩하게, 마지막엔 아빠 품에서 조용히."], "map": [["1~9", "C", "f", "후렴 첫 고백. 4성부가 한 몸처럼. 7마디 끝 ‘다시 한 번’부터 <b>유니즌</b>"], ["9~12", "P", "p→mf", "피아노 간주. 숨 고르고 다음 분위기(어둠) 준비"], ["13~20", "T B", "mp", "1절 <b>남성 유니즌</b> “어둠 속에…주가 원하는 삶”"], ["21~29", "S A", "mp→mf", "1절 <b>여성 유니즌</b> “절망 중에…”, 27마디부터 남성 합류, 28~29 크레셴도"], ["30~33", "S", "sub.p", "<b>소프라노 홀로 멜로디</b>, 알토·테너·베이스는 “우~” 받침"], ["34~38", "C", "mf", "“나는 예배합니다” 4성부 → 36마디 끝부터 유니즌"], ["39~41", "P", "rit.", "피아노 간주, 41마디(2/4) 느려짐"], ["42~51", "C", "mf", "Little faster ♩=74. 2절 남녀 옥타브 유니즌 → 46마디부터 화음, 51 poco rit."], ["52~60", "C", "f", "a tempo 후렴 4성부"], ["61", "P", "rit.", "피아노 악센트 화음 = <b>조바꿈 신호</b>. 합창 쉼"], ["62~69", "C", "ff", "Tempo primo, <b>A장조</b>. 62~65 옥타브 유니즌 → 66부터 4성부"], ["70~73", "T B S A", "", "<b>메아리</b>: 남성이 “나는 일어섭니다” 먼저, 여성이 이어받기"], ["74~78", "C", "mf", "4성부 → 77 유니즌 “다시 한 번 나아갑니다”, 78 poco rit."], ["80~81", "C", "p", "마지막 “나는 일어섭니다” 작게, 81마디 끝까지 길게"]], "parts": {"S": {"해석": ["1월곡에서 소프라노는 <b>이야기를 들려주는 사람</b>입니다. 멜로디가 곧 가사의 뜻이에요.", "<span class='m'>30~33</span>은 다른 파트가 “우~”로 받쳐 주고 <b>소프라노만 가사를 부르는 곳</b>. 곡 전체에서 가장 섬세한 고백 장면입니다. <span class='easy'>무대에 우리만 서 있고 나머지 친구들은 뒤에서 조용히 응원해 주는 장면이에요.</span>", "<span class='m'>62~</span> 반음 올라간 뒤의 멜로디는 ‘더 크게’가 아니라 <b>‘더 확신 있게’</b>입니다."]}, "A": {"해석": ["1월곡 알토는 대부분 소프라노 <b>바로 아래에서 같은 리듬</b>으로 움직이거나, <b>한 음을 길게 반복</b>하며 화음의 중심을 잡아 줍니다(예: <span class='m'>1~2</span>에서 같은 음 ‘미♭’을 계속 반복, <span class='m'>4</span>는 ‘레♭’ 반복).", "<span class='m'>21~29</span> 여성 유니즌에서는 소프라노와 <b>같은 멜로디</b>를 불러요. 이 구간은 음역이 낮아서 알토 소리가 멜로디를 <b>두툼하게</b> 만들어 줍니다.", "<span class='m'>30~33</span> 알토는 “우~”로 소프라노 멜로디를 <b>감싸는 담요</b> 역할이에요."]}, "T": {"해석": ["<span class='m'>13~20</span> 1절은 <b>남성만의 무대</b>(유니즌)입니다. “어둠 속에 아무것도 보이지 않아도… 주가 붙드시기에 버텨내는 삶” — 남성의 차분하고 단단한 고백이 곡 전체의 분위기를 정해요.", "테너는 4성부에서 <b>소프라노와 비슷한 리듬으로 화음의 위쪽</b>을 채웁니다. 곡 시작(<span class='m'>1</span>) 테너 음이 높지 않아 편하게 부를 수 있어요.", "<span class='m'>70~71</span> 메아리: 남성이 “나는 일어섭니다”를 <b>먼저</b> 외치고 여성이 따라와요. 남성이 리더입니다."]}, "B": {"해석": ["베이스는 이 곡의 <b>발판</b>입니다. 4성부 구간(<span class='m'>1~9, 52~60, 66~78</span>)에서 베이스 음이 화음의 뿌리를 정해요.", "<span class='m'>13~20</span> 남성 유니즌은 멜로디를 한 옥타브 아래로 부르는 곳이라 <b>베이스에게 가장 편한 음역</b>이에요. 베이스가 소리의 바닥을 깔아 주면 테너가 편해집니다.", "<span class='m'>30~33</span> “우~”의 가장 아래 음 = <b>소프라노 고백을 받치는 바닥</b>."]}}}, "2": {"story": ["마가복음 5장, <b>열두 해 혈루증 앓던 여인</b>의 이야기입니다. 아무 희망도 없던 여인이 “그의 옷자락이라도 만지면” 하는 마지막 소망으로 손을 뻗고, 주님을 만나 고침받는 장면이에요.", "곡은 <b>절망 → 소문 → 손 뻗음 → 만남 → 찬양</b>의 순서로 흘러갑니다. 그래서 앞부분은 어둡고 작게, 후렴은 터지듯 밝게 대비가 커요.", "사순절에 부르는 곡이라 ‘고난 속에서도 우리를 바라보시는 주님’을 기억하게 합니다.", "<b>쉽게 말하면:</b> 오래 아파서 아무도 안 도와주던 사람이, 예수님 옷자락을 살짝 만졌더니 병이 나았어요. 그리고 예수님이 “누가 나를 만졌느냐” 하며 그 사람을 <b>바라봐 주셨어요</b>. 그 기쁨의 노래예요."], "map": [["1~4", "P", "mf", "피아노 전주 (3마디 2/4)"], ["5~13", "S A", "mp", "<b>여성 유니즌</b> “오래 전부터 날 누르는 내 안의 깊은 절망…”"], ["14~17", "T B", "mf", "<b>남성 유니즌</b> “사람들의 외면과 날 거절하는 눈빛”"], ["17~21", "C", "mf", "소프라노가 17마디 끝에 들어오며 4성부 “아픈 상처로 짙은 어둠으로…”"], ["22~23", "S A", "mp", "여성 유니즌 “어디선가 내게 들리는”"], ["23~25", "T B", "mp", "남성 유니즌 “하나님 아들 주님 이야기”"], ["25~30", "C", "mf→f", "“그분이라면 그의 옷자락이라도 내 마지막 소망이니”, 남성 메아리 “내 내 마지막…”, 30마디 크레셴도"], ["30~34", "C", "f", "<b>후렴</b> “주님을 만났네” — 남성이 “주님을 / 만났네 / 옷자락에 그 사랑” 메아리"], ["35~46", "C", "mf", "“내게 임한 주님의 능력…날 바라보시네…깊은 절망에서 날 자유케 하신 사랑 나 찬양해”"], ["47~50", "P", "mf", "피아노 간주"], ["50~59", "Solo", "mp", "<b>솔로</b> rubato 독백하듯이 “어디선가…내 마지막 소망이니 주여”"], ["59", "C", "f", "Choir 합류 “주-” → 60마디 <b>B♭장조</b>"], ["60~77", "C", "f/mf", "후렴 반음 위. 71, 75마디 크레셴도 → mf, 77 rit."], ["78", "C", "f", "‘사랑’ 늘임표(페르마타)"], ["79~81", "C", "mp", "rubato “나 찬양해 나 찬양해”, 80 a tempo rit., 81 늘임표로 끝"]], "parts": {"S": {"해석": ["<span class='m'>5~13</span> 여인의 <b>독백</b>: “오래 전부터 날 누르는 내 안의 깊은 절망” — 소프라노(와 알토)가 여인의 목소리입니다.", "<span class='m'>30~</span> 후렴 “주님을 만났네”는 소프라노가 <b>기쁨의 주인공</b>. 남성이 메아리로 따라와요.", "<span class='m'>50~59</span> 솔로는 같은 여인의 마음을 <b>한 사람이 고백</b>하는 장면(솔로이스트는 지휘자가 정함). 나머지 소프라노는 솔로를 마음으로 같이 부르다 <span class='m'>59</span> ‘주’에서 터져 나와요."]}, "A": {"해석": ["<span class='m'>5~13</span>, <span class='m'>22~23</span>은 소프라노와 <b>같은 멜로디(유니즌)</b>. 알토는 여인의 목소리를 <b>더 깊게</b> 만들어 줘요.", "<span class='m'>18~21</span>, 후렴은 소프라노 <b>3도 아래</b>를 주로 노래해요. 알토가 정확하면 ‘달콤한 화음’이 생깁니다.", "후렴에서 알토 음이 <b>같은 음에 머물거나 반음 움직이는 곳</b>이 있어요(예: <span class='m'>35</span> ‘내게 임한’, <span class='m'>43</span> ‘절망에서’). 이 작은 움직임이 화음의 색을 바꿉니다."]}, "T": {"해석": ["<span class='m'>14~17</span> 남성 유니즌 “사람들의 외면과 날 거절하는 눈빛” — 여인을 외면하던 <b>세상의 차가운 목소리</b> 같은 장면이에요. 단단하게.", "<span class='m'>23~25</span> “하나님 아들 주님 이야기” — <b>소문을 전해 주는 목소리</b>. 비밀 이야기처럼 mp로.", "후렴에서 남성은 <b>메아리</b>: “주님을 / 만났네”, “옷자락에 그 사랑”, “나를 바라보시”, “주님은 아시네”. 여성의 말을 받아 <b>확인해 주는</b> 역할이에요."]}, "B": {"해석": ["베이스는 이 곡에서 <b>유니즌(테너와 같은 음)</b>과 <b>화음의 뿌리</b>를 번갈아 맡아요.", "후렴 메아리에서 베이스는 테너 아래 화음을 받쳐, 메아리가 <b>‘따뜻한 화음’</b>으로 들리게 합니다.", "<span class='m'>78</span> 늘임표 ‘사랑’과 <span class='m'>81</span> 마지막 음: 베이스가 화음 전체의 <b>바닥</b>이에요."]}}}, "3": {"story": ["땅에 살지만 마음은 <b>하늘에 소망을 둔 순례자</b>의 노래입니다. 먼저 간 그리운 얼굴들, 아버지의 넓은 품을 기다리며 오늘도 주님과 함께 걷겠다는 고백이에요.", "57~71마디에는 찬송가 <b>「내 평생에 가는 길」</b>(It Is Well with My Soul)이 들어 있어요. “내 평생에 가는 길 순탄하여 늘 잔잔한 강 같든지 큰 풍파로 무섭고 어렵든지 나의 영혼은 늘 편하다” — 온 회중이 아는 가사라 특히 또렷하게.", "부활절에 부르는 곡이라 <b>죽음 너머의 소망</b>, 다시 만날 기쁨이 핵심이에요. 슬픔이 아니라 <b>그리움과 확신</b>입니다.", "<b>쉽게 말하면:</b> 멀리 이사 간 보고 싶은 가족이 있는 하늘나라 집을 향해, 예수님 손을 잡고 씩씩하게 걸어가는 여행 노래예요."], "map": [["1~5", "P", "mp", "피아노 전주 (못갖춘마디로 시작)"], ["6~14", "SoloI", "mp", "“나 지금은 비록 땅을 벗하며 살지라도…저 하늘에 숨겨둔 내 소망 있네”"], ["15~23", "SoloII", "", "“보고픈 얼굴들 그리운 이름들…저 하늘에 쌓아둔 내 소망 있네” (15마디 2/4)"], ["24~32", "S A T B", "mf", "<b>후렴</b> 4성부 “주님 그 나라에 이를 때까지…주와 함께 걷는 이 길에” (24마디 숨표 ’)"], ["32~39", "P Vn", "mp→mf", "♩=70, 바이올린 간주, 33~39 <b>F장조</b>"], ["40~48", "C", "mf", "D장조. 2절 <b>남녀 옥타브 유니즌</b> “보고픈 얼굴들…”, 48 크레셴도"], ["49~57", "C", "f", "후렴 4성부"], ["57~71", "C", "mf", "찬송 인용 「내 평생에 가는 길」 2분음표 화음, 피아노 16분음표 물결"], ["72", "P", "f", "2/4 피아노 악센트 = <b>조바꿈 신호</b>"], ["73~81", "C", "f", "<b>E♭장조</b> 후렴 “주님 그 나라에…그 때까지, 그 때까지” (77 여성 “우~”)"], ["82~83", "T B → S A", "mp→mf", "남성 먼저 “주와 함께 걷는 이 길에”, 여성이 이어받기"], ["83~89", "C", "f", "“우리 함께 걷는 이 길에”, 86(2/4) → 87 rit. → 88~89 마지막 화음 길게"]], "parts": {"S": {"해석": ["솔로가 1·2절을 부른 뒤 <span class='m'>24</span> 후렴부터 합창이 나와요. 소프라노는 <b>순례자의 노래를 이끄는 맨 앞 사람</b>.", "<span class='m'>40~48</span> 2절은 남녀가 같은 멜로디(옥타브)를 불러요. 소프라노는 남성과 <b>한 멜로디처럼</b>.", "<span class='m'>57~71</span> 「내 평생에 가는 길」: 소프라노가 찬송 멜로디예요. 회중이 마음속으로 따라 부를 만큼 <b>또렷하고 평안하게</b>."]}, "A": {"해석": ["<span class='m'>24</span> 후렴은 ‘SA’ 표시 — 소프라노와 알토가 <b>한 줄 악보에서 두 음으로</b> 갈라져요. 알토는 아래 음.", "<span class='m'>40~48</span> 2절은 소프라노와 <b>같은 멜로디</b>.", "<span class='m'>57~71</span> 찬송 인용에서 알토는 <b>안쪽 화음</b>. 반음 움직임(<span class='m'>59</span> ‘길’, <span class='m'>63</span> ‘같든지’의 ♯ 음)이 찬송의 <b>아름다운 색</b>을 만들어요.", "<span class='m'>77</span> 여성 “우~”: 알토가 소프라노와 함께 <b>부드러운 배경</b>을 깔아 줍니다."]}, "T": {"해석": ["<span class='m'>24</span> ‘TB’ 표시 — 테너와 베이스가 한 줄 악보에서 두 음으로 갈라져요. 테너는 <b>위 음</b>.", "<span class='m'>40~48</span> 2절 남성은 여성 멜로디를 <b>한 옥타브 아래로</b>. 같은 노래를 다른 높이에서 부르는 거예요.", "<span class='m'>82</span> 남성이 먼저 “주와 함께 걷는 이 길에”(<span class='dyn'>mp</span>)를 부르고 여성이 따라와요. <b>남성이 길을 여는</b> 아름다운 장면."]}, "B": {"해석": ["베이스는 순례자의 <b>발걸음</b>이에요. 후렴에서 베이스가 박을 단단히 딛어 주면 노래가 앞으로 걸어갑니다.", "<span class='m'>57~71</span> 찬송 인용에서 베이스는 화음의 <b>뿌리</b>. 2분음표마다 화음이 바뀌니 정확한 착지가 중요해요.", "<span class='m'>88~89</span> 마지막 E♭ 화음의 바닥."]}}}};
 /* 지난 찬양 녹음: 연주 후 audio 폴더에 '날짜.mp3'로 올리고 한 줄 추가 */
 const RECORDINGS=[
   /* {date:"2027-01-17",title:"나는 일어섭니다",file:"audio/2027-01-17.mp3"} */
@@ -505,13 +529,35 @@ function songCard(s,key){
     ${s.tracks.some(tr=>tr.midi)?`<div class="tracks midi" role="group" aria-label="MIDI 음원"><span class="ml">MIDI<br><small>음만</small></span>${s.tracks.map((tr,i)=>tr.midi?`<button class="tk ${tr.p}" data-tk="${key}|${i}" aria-pressed="${i===k}">${({S:"소프",A:"알토",T:"테너",B:"베이스"})[tr.p]}</button>`:"").join("")}</div>`:""}
     <div class="stage">${stage(s,t,key)}</div>
     ${s.pts&&s.pts.length?`<ul class="pts"><li class="h" style="display:block">연습 포인트</li>${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
-    ${s.guide?`<details class="guide"><summary>찬양가이드 · 전체</summary><p>${esc(s.guide)}</p></details>`:""}
-    ${s.parts?partGuides(s,t):""}
+    ${GUIDE[s.m]?commonGuide(s,key):s.guide?`<details class="guide"><summary>찬양가이드 · 전체</summary><p>${esc(s.guide)}</p></details>`:""}
+    ${s.parts?partGuides(s,t,key):""}
   </article>`;
 }
 const GORDER=["발성","딕션","호흡","음정","표현"];
-function partGuides(s,t){
+/* 1~3월 지휘 가이드: 공통(곡의 해석·곡의 지도) + 파트별(목표·8항목). 본문 링크 [[s72|..]]=자료실 발성 PPT 쪽, [[v:id|..]]=영상, [[t:S|..]]=파트 음원, [[g:m1-S|..]]=다른 파트 */
+const GSEC=[["목표","1분기 목표"],["해석","곡의 해석"]]; /* 앱에는 목표·곡의 해석까지만 (나머지 항목은 검토용 사본에) */
+const TIX={C:0,S:1,A:2,T:3,B:4,P:5,MS:6,MA:7,MT:8,MB:9};
+const SVLIB=()=>LIBRARY.findIndex(x=>x.slides);
+function glink(src,key){
+  return src.replace(/\[\[(s\d+|v:[\w-]+|t:[A-Z]+|g:m\d-[SATB])\|([^\]]+)\]\]/g,(_,k,l)=>{
+    if(k[0]==="s")return `<button class="lk s" data-sv="${SVLIB()}" data-svp="${k.slice(1)}">${l}</button>`;
+    if(k[0]==="v")return `<button class="lk v" data-yt="${k.slice(2)}" data-ytt="${esc(l)}">${l}</button>`;
+    if(k[0]==="t")return `<button class="lk t" data-tk="${key}|${TIX[k.slice(2)]}">${l}</button>`;
+    return `<button class="lk g" data-pgo="${k.slice(-1)}">${l}</button>`});
+}
+const WHO={C:["C","전체"],S:["S","소프"],A:["A","알토"],T:["T","테너"],B:["B","베이스"],P:["P","반주"],Vn:["P","바이올린"],Solo:["S","솔로"],SoloI:["S","솔로 1"],SoloII:["S","솔로 2"]};
+function commonGuide(s,key){const g=GUIDE[s.m];
+  return `<details class="guide cg"><summary>공통 가이드 · 곡의 해석과 곡의 지도</summary><div class="gx">
+    <h4>곡의 해석 · 전체</h4><ul>${g.story.map(x=>`<li><span>${glink(x,key)}</span></li>`).join("")}</ul>
+    <h4>곡의 지도 · 마디별</h4><table class="gmap"><thead><tr><th>마디</th><th>누가</th><th>셈여림 · 포인트</th></tr></thead><tbody>
+    ${g.map.map(r=>`<tr><td>${r[0]}</td><td>${r[1].split(" ").map(w=>{const W=WHO[w]||["C",w];return `<span class="who ${W[0]}">${W[1]}</span>`}).join("")}</td><td>${r[2]?`<span class="dyn">${r[2]}</span> `:""}${r[3]}</td></tr>`).join("")}</tbody></table>
+    <p class="note">마디 번호는 「엘로힘 2027 악보집」의 파란 마디 번호와 같아요. 📘 자료실 발성 자료 · ▶ 영상 · 🎧 파트 음원</p></div></details>`}
+function partGuides(s,t,key){
+  const G=GUIDE[s.m];
   return `<div class="pg"><div class="lbl">파트별 가이드</div>${["S","A","T","B"].map(p=>{
+    if(G){const g={목표:GGOAL[p].d,...G.parts[p]},keys=GSEC.filter(([k])=>g[k]&&g[k].length);
+      return `<details class="pt ${p}" data-pt="${p}" ${t.p===p||t.p==="M"+p?"open":""}><summary><i></i><span>${PARTS[p]}</span><small>1분기 목표 · 곡의 해석</small></summary>
+      <div class="gb gx">${keys.map(([k,l])=>`<div><h4>${k==="목표"?esc(GGOAL[p].t):l}</h4><ul>${g[k].map(x=>`<li><span>${glink(x,key)}</span></li>`).join("")}</ul></div>`).join("")}</div></details>`}
     const g=s.parts[p]||{},keys=[...GORDER.filter(k=>g[k]&&g[k].length),...Object.keys(g).filter(k=>!GORDER.includes(k)&&g[k]&&g[k].length)];
     return `<details class="pt ${p}" ${t.p===p?"open":""}><summary><i></i><span>${PARTS[p]}</span><small>${keys.length?keys.join(" · "):"준비 중"}</small></summary>
       <div class="gb">${keys.length?keys.map(k=>`<div><h4>${esc(k)}</h4><ul>${[].concat(g[k]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")
@@ -690,7 +736,10 @@ document.addEventListener("click",e=>{
   if(b.dataset.rec){const r=[...RECORDINGS].sort((a,c)=>c.date.localeCompare(a.date))[+b.dataset.rec];return play(r.file,r.title,`지난 찬양 · ${md(parse(r.date))}`,r.file)}
   if(b.dataset.sv){e.preventDefault();const x=LIBRARY[+b.dataset.sv];$("#svT").textContent=x.title;$("#svN").textContent="1 / "+x.slides.n;
     $("#svP").innerHTML=Array.from({length:x.slides.n},(_,i)=>`<img loading="lazy" decoding="async" alt="${i+1}쪽" data-n="${i+1}" src="${x.slides.dir}${i+1}.jpg">`).join("");
-    $("#svP").scrollTop=0;$("#sv").hidden=false;document.body.style.overflow="hidden";history.pushState({sv:1},"");return}
+    $("#svP").scrollTop=0;$("#sv").hidden=false;document.body.style.overflow="hidden";history.pushState({sv:1},"");
+    const pg=+b.dataset.svp;if(pg>1){const im=$("#svP").querySelector(`img[data-n="${pg}"]`);if(im){$("#svP").scrollTop=im.offsetTop-$("#svP").offsetTop-10;$("#svN").textContent=pg+" / "+x.slides.n}}
+    return}
+  if(b.dataset.pgo){const d=b.closest(".song")&&b.closest(".song").querySelector(`details[data-pt="${b.dataset.pgo}"]`);if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}return}
   if(b.dataset.yt){const id=b.dataset.yt;$("#vmT").textContent=b.dataset.ytt;$("#vmF").src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";$("#vmL").href="https://www.youtube.com/watch?v="+id;$("#vm").hidden=false;return}
   if(b.dataset.page&&(INLINE||b.dataset.big)){e.preventDefault();const id=b.dataset.big,F=$("#pmF"),big=document.querySelector("#pm .big");
     $("#pmT").textContent=b.dataset.page;big.classList.toggle("yt",!!id);
