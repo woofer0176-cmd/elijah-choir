@@ -625,7 +625,7 @@ function pSave(recs){pRecs=recs.map(r=>r&&({...r,s:+r.s||0})).filter(r=>r&&r.n&&
 async function pLoad(){if(!PRACTICE_URL)return;try{pSave(await pApi({action:"list"}));pState="ok"}catch(e){pState="err"}if(tab()==="prac")render()}
 const pHas=(n,d,m)=>pRecs.some(r=>r.n===n&&r.d===d&&r.s===m);
 async function pToggle(){
-  if(!pMe||pBusy)return;const d=ymd(daysAgo(pDay)),sg=pSong,undo=pHas(pMe,d,sg),part=(MEMBERS.find(m=>m[0]===pMe)||[])[1]||"";
+  if(!pMe||pBusy)return;if(ymd(new Date())!==ymd(today))return location.reload();const d=ymd(today),sg=pSong,undo=pHas(pMe,d,sg),part=(MEMBERS.find(m=>m[0]===pMe)||[])[1]||"";
   const before=pRecs.slice();
   pSave(undo?pRecs.filter(r=>!(r.n===pMe&&r.d===d&&r.s===sg)):[...pRecs,{d,n:pMe,p:part,s:sg}]);
   toast(undo?"기록을 지웠어요":`${sg}월곡 연습 기록! 수고하셨어요 👏`);
@@ -651,13 +651,13 @@ V.prac=()=>{
   const medal=r=>r.r===1?"🥇":r.r===2?"🥈":r.r===3?"🥉":r.r||"·";
   const total=Object.values(cur).reduce((a,b)=>a+b,0),act=rows.filter(r=>r.c).length;
   const st=pState==="local"?"아직 구글 시트가 연결되지 않아 <b>이 휴대폰에만</b> 저장돼요. 순위도 이 휴대폰 기록만 보여요.":pState==="loading"?"기록을 불러오는 중…":pState==="err"?"구글 시트에 연결하지 못했어요. 잠시 후 <button class=\"undo\" style=\"color:var(--leaf)\" data-preload>다시 시도</button>":"모두의 기록이 구글 시트에 함께 저장돼요.";
-  const dl=pDay?md(daysAgo(pDay))+" ":"오늘 ";
+  const dl="오늘 ";
   return `
   <section class="me">
     <div class="who"><b>${esc(pMe)} 님</b><button data-pchange>이름 바꾸기</button></div>
     <div class="psong"><button data-psong="-1" aria-label="이전 곡" ${pSong<=1?"disabled":""}>‹</button><div><small>${pSong}월 연주곡${pSong===nextMonth()?" · 지금 준비 중":""}</small><b>${esc(so?so.title:"곡 미정")}</b></div><button data-psong="1" aria-label="다음 곡" ${pSong>=12?"disabled":""}>›</button></div>
     <div class="stat"><div><small>이 곡 연습</small><b>${cur[pMe]||0}</b>회</div><div><small>모든 곡 합계</small><b>${all[pMe]||0}</b>회</div></div>
-    <div class="days" role="group" aria-label="연습한 날">${["오늘","어제","그제"].map((l,i)=>`<button data-pday="${i}" aria-pressed="${pDay===i}">${l} ${md(daysAgo(i))}</button>`).join("")}</div>
+    <p class="note" style="color:#fff;opacity:.85;text-align:center;margin:0">오늘 ${md(today)} 연습만 누를 수 있어요</p>
     <button class="go ${done?"done":""}" data-pgo ${pBusy?"disabled":""}>${pBusy?"저장하는 중…":done?`✓ ${dl}${pSong}월곡 연습 기록됨`:`🎵 ${dl}${pSong}월곡 연습했어요`}</button>
     ${done&&!pBusy?`<button class="undo" data-pgo>잘못 눌렀어요 (기록 지우기)</button>`:""}
     ${cal}
@@ -705,7 +705,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.pme){pMe=b.dataset.pme;pPick=false;ls.set(PK.me,pMe);pDay=0;scrollTo(0,0);return render()}
   if(b.hasAttribute("data-pchange")){pPick=true;return render()}
   if(b.hasAttribute("data-pcancel")){pPick=false;return render()}
-  if(b.dataset.pday){pDay=+b.dataset.pday;return render()}
+  
   if(b.hasAttribute("data-pgo"))return pToggle();
   if(b.hasAttribute("data-preload")){pState="loading";render();return pLoad()}
   if(b.dataset.psong){pSong=Math.min(12,Math.max(1,pSong+ +b.dataset.psong));return render()}
