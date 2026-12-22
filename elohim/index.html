@@ -459,7 +459,9 @@ const BUDGET={in:[["엘로힘 중창단 예산",500000]],out:[["행사 준비 �
 /* ================= 날짜 ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today=new Date();today.setHours(0,0,0,0);
+/* 날짜는 항상 한국 시간 기준 (휴대폰 시간대 설정과 상관없이) */
+const kstYmd=()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}};
+const today=(([y,m,d])=>new Date(y,m-1,d))(kstYmd().split("-").map(Number));
 const parse=x=>{const[y,m,d]=x.split("-").map(Number);return new Date(y,m-1,d)};
 function nth(m,dow,n){const d=new Date(SY,m-1,1);d.setDate(1+(dow-d.getDay()+7)%7+7*(n-1));return d}
 function sch(m){const o=MOVED[m]||{},pf=o.pf?parse(o.pf):nth(m,0,3),pr=o.pr?parse(o.pr):new Date(pf.getFullYear(),pf.getMonth(),pf.getDate()-1);return{pf,pr}}
@@ -625,7 +627,7 @@ function pSave(recs){pRecs=recs.map(r=>r&&({...r,s:+r.s||0})).filter(r=>r&&r.n&&
 async function pLoad(){if(!PRACTICE_URL)return;try{pSave(await pApi({action:"list"}));pState="ok"}catch(e){pState="err"}if(tab()==="prac")render()}
 const pHas=(n,d,m)=>pRecs.some(r=>r.n===n&&r.d===d&&r.s===m);
 async function pToggle(){
-  if(!pMe||pBusy)return;if(ymd(new Date())!==ymd(today))return location.reload();const d=ymd(today),sg=pSong,undo=pHas(pMe,d,sg),part=(MEMBERS.find(m=>m[0]===pMe)||[])[1]||"";
+  if(!pMe||pBusy)return;if(kstYmd()!==ymd(today))return location.reload();const d=ymd(today),sg=pSong,undo=pHas(pMe,d,sg),part=(MEMBERS.find(m=>m[0]===pMe)||[])[1]||"";
   const before=pRecs.slice();
   pSave(undo?pRecs.filter(r=>!(r.n===pMe&&r.d===d&&r.s===sg)):[...pRecs,{d,n:pMe,p:part,s:sg}]);
   toast(undo?"기록을 지웠어요":`${sg}월곡 연습 기록! 수고하셨어요 👏`);
