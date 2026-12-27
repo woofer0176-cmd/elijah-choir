@@ -10,9 +10,11 @@
 <meta property="og:image" content="https://woofer0176-cmd.github.io/elijah-choir/logo.png">
 <meta name="theme-color" content="#1f3566">
 <meta name="color-scheme" content="light">
-<meta name="apple-mobile-web-app-title" content="엘리야 2027">
-<link rel="icon" type="image/png" href="https://woofer0176-cmd.github.io/elijah-choir/logo.png">
-<link rel="apple-touch-icon" href="https://woofer0176-cmd.github.io/elijah-choir/logo.png">
+<meta name="apple-mobile-web-app-title" content="엘리야 찬양대">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
 <title>엘리야 찬양대 2027</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -754,6 +756,8 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){
   let once=false;try{once=sessionStorage.getItem("ext")==="1";sessionStorage.setItem("ext","1")}catch(e){}
   if(!once){let done=false;const mv=()=>{if(done)return;done=true;location.href=go2};if(document.readyState==="complete")mv();else addEventListener("load",()=>setTimeout(mv,50));setTimeout(mv,1500)}
 }
+/* 휴대폰에 앱으로 설치할 수 있게 함 */
+if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>

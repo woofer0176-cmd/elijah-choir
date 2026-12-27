@@ -1,0 +1,32 @@
+{
+ "name": "엘리야 찬양대 2027",
+ "short_name": "엘리야 찬양대",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#111d3a",
+ "theme_color": "#1f3566",
+ "lang": "ko",
+ "description": "청주 명암교회 엘리야 찬양대",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
