@@ -745,8 +745,15 @@ setInterval(newDay,60000);
 render();
 setTimeout(()=>loadYT().catch(()=>{}),1500); /* 이어 듣기를 누르면 바로 나오도록 미리 준비 */
 
-/* 카카오톡 안에서 열었을 때 안내 */
-if(/KAKAOTALK/i.test(navigator.userAgent)){const k=document.createElement("div");k.id="kk";k.innerHTML=`<span>카카오톡 안에서는 재생이 끊길 수 있어요.</span><a href="kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}">브라우저로 열기</a><button aria-label="닫기">×</button>`;k.querySelector("button").onclick=()=>k.remove();document.body.prepend(k)}
+/* 카카오톡 안에서 열리면 자동으로 휴대폰 브라우저(사파리·크롬)로 넘김.
+   넘어가지 않거나 카카오톡 화면으로 돌아왔을 때를 위해 버튼 안내를 남겨 둠 */
+if(/KAKAOTALK/i.test(navigator.userAgent)){
+  const go2="kakaotalk://web/openExternal?url="+encodeURIComponent(location.href);
+  const k=document.createElement("div");k.id="kk";k.innerHTML=`<span>브라우저에서 열어 주세요. 저절로 열리지 않으면 오른쪽을 누르세요.</span><a href="${go2}">브라우저로 열기</a><button aria-label="닫기">×</button>`;
+  k.querySelector("button").onclick=()=>k.remove();document.body.prepend(k);
+  let once=false;try{once=sessionStorage.getItem("ext")==="1";sessionStorage.setItem("ext","1")}catch(e){}
+  if(!once){let done=false;const mv=()=>{if(done)return;done=true;location.href=go2};if(document.readyState==="complete")mv();else addEventListener("load",()=>setTimeout(mv,50));setTimeout(mv,1500)}
+}
 </script>
 </body>
 </html>
