@@ -1,5 +1,5 @@
 /* 출석부 앱: 최신 화면을 먼저 받고, 인터넷이 없으면 저장본을 씀 */
-const C='elijah-att-v2';
+const C='elijah-att-v3';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png','icon-512.png'])).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('elijah-att-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
